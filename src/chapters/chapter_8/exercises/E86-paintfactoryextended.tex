@@ -9,12 +9,12 @@ Recall the paint factory problem
 	& x_1, x_2 \geq 0,
 \end{flalign}
 %
-where $x_1$ representes the amount (in tons) of exterior paint produced, and $x_2$ the amount of interior paint produced. This is a simple linear problem that has been used as an illustrative example throughout the lecture notes. 
+where $x_1$ represents the amount (in tons) of exterior paint produced, and $x_2$ the amount of interior paint produced. This is the simple linear problem that has served as an illustrative example throughout these lecture notes. 
 
 To demonstrate some typical structures in integer programming models, we now add two modifications to the problem, namely
 %
 \begin{itemize}
-    \item Piecewise linear functions: the profit for exterior paint depends on the amount produced. The profit for the first ton produced is 7 (\$1000/ton), while the next ton can only be sold at a profit of 5, the third for a profit of 3 and the fourth ton only makes a profit of 1. 
+    \item Piecewise linear functions: the profit for exterior paint depends on the amount produced. The profit for the first ton produced is 7 (\$1000/ton), while the next ton can only be sold at a profit of 5, the third for a profit of 3 and the fourth ton makes a profit of only 1. 
     \item Logical constraints: the factory has to produce at least 1.5 tons of at least one of the two paint types, that is, either $x_1 \ge 1.5$ or $x_2 \ge 1.5$ must hold.
 \end{itemize}
 

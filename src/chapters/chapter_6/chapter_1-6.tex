@@ -1,21 +1,21 @@
 
-The most direct application of duality in linear programming problems is the interpretation of dual variable values as marginal values associated with constraints, with important economic implications. 
+The most direct application of duality in linear programming is the interpretation of the values of the dual variables as marginal values associated with constraints, which has important economic implications.
 
-We will also consider the notion of solution stability and restarting the simplex method, once new variables or constraints are added to the problem post optimality. This will have an important consequence for the development of efficient solution methods for integer programming problems, which we will discuss in detail in later chapters.
+We will also consider the notion of solution stability and how to restart the simplex method when new variables or constraints are added to the problem after optimality has been reached. This will have important consequences for the development of efficient solution methods for integer programming problems, which we will discuss in detail in later chapters.
 
 
 \section{Sensitivity analysis}
 
-We are interested in analysing aspects associated with the \emph{stability} of the optimal solution $\overline{x}$ in terms of how it changes with the inclusion of new decision variables and constraints or with changes in the input data. Both cases are somewhat motivated by the realisation that problems typically emerge from dynamic settings. Thus, one must assess how \emph{stable} a given plan (represented by $\overline{x}$) is or how it can be adapted in the face of changes in the original problem setting. This kind of analysis is generally referred to as \emph{sensitivity analysis} in the context of linear programming.
+We are interested in analysing the \emph{stability} of the optimal solution $\overline{x}$, that is, how it changes when new decision variables and constraints are included or when the input data change. Both cases are motivated by the realisation that problems typically emerge from dynamic settings. Thus, one must assess how \emph{stable} a given plan (represented by $\overline{x}$) is or how it can be adapted in the face of changes in the original problem setting. This kind of analysis is generally referred to as \emph{sensitivity analysis} in the context of linear programming.
 
-First, we will consider the inclusion of new variables or new constraints \emph{after} the optimal solution $\overline{x}$ is obtained. This setting represents, for example, the inclusion of a new product or a new production plant (referring to the context of resource allocation and transportation problems, as discussed in Chapter \ref{chapter_1}) or the consideration of additional constraints imposing new (or previously disregarded) requirements or conditions. The techniques we consider here will also be relevant in the following chapters. We will then discuss specialised methods for large-scale problems and solution techniques for integer programming problems, both topics that heavily rely on the idea of iteratively incrementing linear programming problems with additional constraints (or variables).
+First, we will consider the inclusion of new variables or new constraints \emph{after} the optimal solution $\overline{x}$ is obtained. This setting represents, for example, the inclusion of a new product or a new production plant (referring to the context of resource allocation and transportation problems, as discussed in Chapter \ref{chapter_1}) or the consideration of additional constraints imposing new (or previously disregarded) requirements or conditions. The techniques we consider here will also be relevant in the following chapters. We will then discuss specialised methods for large-scale problems and solution techniques for integer programming problems, both of which rely heavily on the idea of iteratively augmenting linear programming problems with additional constraints (or variables).
 
-The second group of cases relates to changes in the input data. When utilising linear programming models to optimise systems performance, one must bear in mind that there is inherent uncertainty associated with the input data. Be it due to measurement errors or a lack of complete knowledge about the future, one must accept that the input data of these models will, by definition, embed some measure of error. One way of taking this into account is to try to understand the consequences to the optimality of $\overline{x}$ in case of eventual changes in the input data, represented by the matrix $A$, and the vectors $c$ and $b$. We will achieve this by studying the ranges within which variations in these terms do not compromise the optimality of $\overline{x}$. 
+The second group of cases relates to changes in the input data. When using linear programming models to optimise the performance of a system, one must bear in mind that there is inherent uncertainty associated with the input data. Be it due to measurement errors or a lack of complete knowledge about the future, one must accept that the input data of these models will, by definition, embed some measure of error. One way of taking this into account is to try to understand the consequences for the optimality of $\overline{x}$ of possible changes in the input data, represented by the matrix $A$, and the vectors $c$ and $b$. We will achieve this by studying the ranges within which variations in these terms do not compromise the optimality of $\overline{x}$. 
 
 
 \subsection{Adding a new variable} \label{section_611}
 
-Assume that we have solved to optimality the problem $P$ given as
+Assume that we have solved to optimality the problem $P$, given as
 %
 \begin{align*}
 	P : \mini \, &c^\top x \\
@@ -23,7 +23,7 @@ Assume that we have solved to optimality the problem $P$ given as
 	& x \geq 0. 	
 \end{align*}
 
-Let us consider that a new variable $x_{n+1}$ with associated column (that is, respective objective function and constraint coefficients) $(c_{n+1}, A_{n+1})$ is added to $P$. This leads to a new augmented problem $P'$ of the form
+Suppose now that a new variable $x_{n+1}$ with associated column (that is, respective objective function and constraint coefficients) $(c_{n+1}, A_{n+1})$ is added to $P$. This leads to a new augmented problem $P'$ of the form
 %
 \begin{align*}
 	P': \mini \, &c^\top x + c_{n+1}x_{n+1}\\
@@ -33,13 +33,13 @@ Let us consider that a new variable $x_{n+1}$ with associated column (that is, r
 %
 We need to determine if, after the inclusion of this new variable, the current basis $B$ is still optimal. Making the newly added variable nonbasic yields the basic feasible solution (BFS) $x = (\overline{x}, 0)$. Moreover, we know that the optimality condition $c^\top - c_B^\top B^{-1}b \geq 0$ held before the inclusion of the variable, so we know that all the other reduced costs associated with the nonbasic variables $j \in I_N$ were nonnegative. 
 
-Therefore, the only check that needs to be done is whether the reduced cost associated with $x_{n+1}$ also satisfies the optimality condition, i.e., if
+Therefore, all we need to check is whether the reduced cost associated with $x_{n+1}$ also satisfies the optimality condition, i.e., if
 %
 \begin{equation*}
 	\overline{c}_{n+1} = c_{n+1} - c_B^\top B^{-1}A_{n+1} \geq 0.	
 \end{equation*}
 %
-If the optimality condition is satisfied, the new variable does not change the optimal basis, and the solution $x = (\overline{x}, 0)$ is optimal. Otherwise, one must perform a new simplex iteration, using $B$ as a starting BFS. Notice that in this case, primal feasibility is trivially satisfied, while dual feasibility is not observed (that is, $\overline{c}_{n+1} < 0$). Therefore, primal simplex can be employed, \emph{warm started} by $B$. This is often a far more efficient strategy than resolving $P'$ from scratch.
+If the optimality condition is satisfied, the new variable does not change the optimal basis, and the solution $x = (\overline{x}, 0)$ is optimal. Otherwise, one must perform a new simplex iteration, using $B$ as a starting BFS. Notice that in this case, primal feasibility is trivially satisfied, while dual feasibility is not observed (that is, $\overline{c}_{n+1} < 0$). Therefore, primal simplex can be employed, \emph{warm started} by $B$. This is often a far more efficient strategy than re-solving $P'$ from scratch.
 
 %TODO: Chp6: Change this to the paint example
 Let us consider a numerical example. Consider the problem
@@ -82,14 +82,14 @@ We have that the reduced cost of the new variable is given by $\overline{c}_5 = 
 	\end{tabular}
 \end{center}
 
-Notice that this tableau now shows a primal feasible solution that is not optimal and can be further iterated using primal simplex.
+Notice that this tableau now shows a primal feasible solution that is not optimal and can be iterated further using the primal simplex method.
 
 
 \subsection{Adding a new constraint} \label{section_612}
 
 We now focus on the inclusion of additional constraints. Let us assume that a general constraint of the form ${a_{m+1}}^\top x \geq b_{m+1}$ is added to $P$ after it has been solved. We assume it to be an inequality, but notice that $P$ was originally in the standard form.
 
-The first thing to observe is that, if the optimal solution $\overline{x}$ to $P$ satisfy ${a_{m+1}}^\top \overline{x} \geq b_{m+1}$, then nothing changes. Otherwise, we need to rewrite the new constraint accordingly by including a slack variable, obtaining 
+The first thing to observe is that, if the optimal solution $\overline{x}$ of $P$ satisfies ${a_{m+1}}^\top \overline{x} \geq b_{m+1}$, then nothing changes. Otherwise, we need to rewrite the new constraint accordingly by including a slack variable, obtaining 
 %
 \begin{equation*}
 	{a_{m+1}}^\top x - x_{n+1} = b_{m+1}.
@@ -119,7 +119,7 @@ where $a$ are the respective components of $a_{m+1}$ associated with the columns
 	\end{bmatrix}.	
 \end{equation*}
 %
-Notice however, that the basic solution $(\overline{x}, {a_{m+1}}^\top \overline{x} -  b_{m+1})$ associated with $\overline{B}$ is not feasible, since we assumed that $\overline{x}$ did not satisfy the newly added constraint, i.e., ${a_{m+1}}^\top \overline{x} < b_{m+1}$.
+Notice, however, that the basic solution $(\overline{x}, {a_{m+1}}^\top \overline{x} -  b_{m+1})$ associated with $\overline{B}$ is not feasible, since we assumed that $\overline{x}$ did not satisfy the newly added constraint, i.e., ${a_{m+1}}^\top \overline{x} < b_{m+1}$.
 
 The reduced costs considering the new basis $\overline{B}$ then become
 %
@@ -129,13 +129,13 @@ The reduced costs considering the new basis $\overline{B}$ then become
   	
 Notice that the new slack variable has a null component as a reduced cost, meaning that it does not violate dual feasibility conditions. Thus, after adding a constraint that makes $\overline{x}$ infeasible, we still have a dual feasible solution that can be immediately used by the dual simplex method, again allowing for warm starting the solution of the new problem.
 
-To build an initial solution in terms of the tableau representation of the simplex method, we must simply add an extra new row, which leads to a new tableau with the following structure
+To build an initial solution in terms of the tableau representation of the simplex method, we simply add a new row, which leads to a new tableau with the following structure
 %
 \begin{equation*}
 	\overline{B}^{-1}A = \begin{bmatrix} B^{-1}A & 0 \\ a^\top B^{-1}A - a_{m+1}^\top & 1 \end{bmatrix}.
 \end{equation*}
 %		
-Let us consider a numerical example again. Consider the same problem as the previous example, but we instead include the additional constraint $x_1 + x_2 \geq 5$, which is violated by the optimal solution $(2,2,0,0)$. In this case, we have that $a_{m+1} = (1,1,0,0)$ and $a^\top B^{-1} A - a^\top_{m+1} = [0, 0, 2, -1]$. This modified problem then looks like
+Let us look at another numerical example. Consider the same problem as in the previous example, but this time we include the additional constraint $x_1 + x_2 \geq 5$, which is violated by the optimal solution $(2,2,0,0)$. In this case, we have that $a_{m+1} = (1,1,0,0)$ and $a^\top B^{-1} A - a^\top_{m+1} = [0, 0, 2, -1]$. This modified problem then looks like
 %
 %TODO: Chp6: Change this to the paint example
 \begin{align*}
@@ -158,9 +158,9 @@ with associated tableau
 	\end{tabular}
 \end{center}
 
-Notice that this tableau indicates that we have a dual feasible solution that is not primal feasible and thus suitable to be solved using dual simplex.
+Notice that this tableau indicates that we have a dual feasible solution that is not primal feasible and is thus suitable for the dual simplex method.
 	
-A final point to note is that these operations are related to each other in terms of equivalent primal-dual formulations. That is, consider dual of $P$, which is given by
+A final point to note is that these operations are related to each other in terms of equivalent primal-dual formulations. That is, consider the dual of $P$, which is given by
 %
 \begin{align*}
 	D : \maxi   & p^\top b \\
@@ -172,18 +172,18 @@ Then, adding a constraint of the form $p^\top A_{n+1} \leq c_{n+1}$ is equivalen
 
 \subsection{Changing input data} \label{section_613}
 
-We now consider how changes in the input data can influence the optimality of a given basis. Specifically, we consider how to predict whether changes in the vector of independent terms $b$ and objective coefficients $c$ will affect the optimality of the problem. Notice that variations in the coefficient matrix $A$ are left aside.
+We now consider how changes in the input data can influence the optimality of a given basis. Specifically, we consider how to predict whether changes in the vector of independent terms $b$ and objective coefficients $c$ will affect the optimality of the problem. Note that we leave aside variations in the coefficient matrix $A$.
 
 %TODO: Chp6: include a discussion on variations on the coefficients of A.
 
 
 \subsubsection{Optimal dual variables as marginal costs}
 
-As before, assume that we have solved $P$ to optimality. As we have seen in Chapter \ref{chapter_4}, the optimal solution $\overline{x}$ with associated basis $B$ satisfies the following optimality conditions: it is a BFS and, therefore (i) $B^{-1}b \geq 0$; and (ii) all reduced costs are nonnegative, i.e., $c^\top - c_B^\top B^{-1}b \geq 0$.
+As before, assume that we have solved $P$ to optimality. As we have seen in Chapter \ref{chapter_4}, the optimal solution $\overline{x}$ with associated basis $B$ satisfies the following optimality conditions: it is a BFS and, therefore, (i) $B^{-1}b \geq 0$; and (ii) all reduced costs are nonnegative, i.e., $c^\top - c_B^\top B^{-1}b \geq 0$.
 
-Now, assume that we cause a marginal perturbation on the vector $b$, represented by a vector $d$. That is, assume that we have $B^{-1}(b + d) > 0$, assuming that nondegeneracy is retained.
+Now, assume that we apply a marginal perturbation to the vector $b$, represented by a vector $d$. That is, assume that we have $B^{-1}(b + d) > 0$, assuming that nondegeneracy is retained.
 
-Recall that the optimality condition $\overline{c} = c^\top - c_B ^\top B^{-1}A \geq 0$ is not influenced by such a marginal perturbation. In other words, for a small change $d$, the optimal basis (i.e., the selection of basic variables) is not disturbed. On the other hand, the optimal value of the basic variables, and consequently, the optimal value, becomes
+Recall that the optimality condition $\overline{c} = c^\top - c_B ^\top B^{-1}A \geq 0$ is not influenced by such a marginal perturbation. In other words, for a small change $d$, the optimal basis (i.e., the selection of basic variables) is not disturbed. On the other hand, the optimal values of the basic variables change and, consequently, the optimal objective value becomes
 %
 \begin{equation*}
 	c_B^\top B^{-1}(b + d) = p^\top(b + d). 
@@ -191,7 +191,7 @@ Recall that the optimality condition $\overline{c} = c^\top - c_B ^\top B^{-1}A 
 %
 Notice that $p^\top = c_B^\top B^{-1}$ is optimal for the (respective) dual problem. Thus, a change $d$ causes a change of $p^\top d$ in the optimal value, meaning that the components $p_i$ represent a \emph{marginal value/cost} associated with the independent term $b_i$, for $i \in I$. 
 
-This has important implications in practice, as it allows for \textit{pricing} the values of the resources associated with constraints. For example, suppose the dual value (or price) $p_i$ is associated with a resource whose requirement is given by $b_i$. In that case, any opportunity to remove units of $b_i$ for less than $p_i$ should be seized since it costs $p_i$ to satisfy any additional unit in the requirement $b_i$. A similar interpretation can be made in the context of less-or-equal-than constraints, in which $p_i$ would indicate benefits (or losses, if $p_i > 0$) in increasing the availability of $b_i$. 
+This has important implications in practice, as it allows for \textit{pricing} the resources associated with constraints. For example, suppose the dual value (or price) $p_i$ is associated with a resource whose requirement is given by $b_i$. In that case, any opportunity to remove units of $b_i$ for less than $p_i$ should be seized since it costs $p_i$ to satisfy each additional unit of the requirement $b_i$. A similar interpretation can be made in the context of less-than-or-equal-to constraints, in which $p_i$ would indicate benefits (or losses, if $p_i > 0$) in increasing the availability of $b_i$. 
 
 For a numerical example, let us consider our paint factory problem once again. 
 
@@ -209,7 +209,7 @@ The following tableau represents the optimal solution
 	\end{tabular}
 \end{center}
 %
-where $x_3$ and $x_4$ were the slack variables associated with raw material M1 and M2, respectively. In this case, we have that 
+where $x_3$ and $x_4$ were the slack variables associated with raw materials M1 and M2, respectively. In this case, we have that 
 $$
 B^{-1} = \begin{bmatrix}
  		   1/4 & -1/2 & 0 & 0 \\
@@ -233,14 +233,14 @@ B^{-1} = \begin{bmatrix}
  		 	-3/4 \\ -1/2 \\ 0 \\ 0
  		 \end{bmatrix}
 $$
-Notice that these are values of the entries in the $z$-row below the slack variables $x_3, \dots, x_6$, except the minus sign. This is because the $z$-rows contain the entries for $c - p^\top B^{-1}$ and we have an objective function coefficient of zero for all slack variables, i.e., $c_j = 0$, for $j = 3,\dots,6$. Also, recall that the paint factory problem is a maximisation problem, so $p$ represents the decrease in the objective function value. In this, we see that removing one unit of M1 would decrease the objective function by 3/4 and removing one unit of M2 would similarly decrease the objective value by 1/2. Analogous, increasing M1 or M2 availability by one unit would increase the objective function value by 3/4 and 1/2, respectively. 
+Notice that these are the values of the entries in the $z$-row below the slack variables $x_3, \dots, x_6$, except for the minus sign. This is because the $z$-rows contain the entries for $c - p^\top B^{-1}$ and we have an objective function coefficient of zero for all slack variables, i.e., $c_j = 0$, for $j = 3,\dots,6$. Also, recall that the paint factory problem is a maximisation problem, so $p$ represents the decrease in the objective function value. Here, we see that removing one unit of M1 would decrease the objective function by 3/4 and removing one unit of M2 would similarly decrease the objective value by 1/2. Analogously, increasing the availability of M1 or M2 by one unit would increase the objective function value by 3/4 and 1/2, respectively. 
 
 
 \subsubsection{Changes in the vector $b$}
 
 Suppose that some component $b_i$ changes and becomes $b_i + \delta$, with $\delta \in \reals$. We are interested in the range for $\delta$ within which the basis $B$ remains optimal.
 
-First, we must notice that optimality conditions $\overline{c} = c^\top - c^\top_B B^{-1}A \geq 0$ are not directly affected by variation in the vector $b$. This means that the choice of variable indices $j \in I_B$ to form the basis $B$ will, in principle, be \emph{stable} unless the change in $b_i$ is such that $B$ is rendered \emph{infeasible}. Thus, we need to study the conditions in which  feasibility is retained, or, more specifically, if (recall the $e_i$ is the vector of zeros except for the $i\nth$ component being 1)
+First, we must notice that the optimality conditions $\overline{c} = c^\top - c^\top_B B^{-1}A \geq 0$ are not directly affected by variations in the vector $b$. This means that the choice of variable indices $j \in I_B$ to form the basis $B$ will, in principle, be \emph{stable} unless the change in $b_i$ is such that $B$ is rendered \emph{infeasible}. Thus, we need to study the conditions under which feasibility is retained or, more specifically, whether (recall that $e_i$ is the vector of zeros except for the $i\nth$ component being 1)
 %
 \begin{equation*}
 	B^{-1}(b + \delta e_i) \geq 0.	
@@ -258,7 +258,7 @@ Notice that this is equivalent to having $\delta$ within the range
 	\max_{j : g_{ji} > 0}\left(-\frac{x_{B(j)}}{g_{ji}}\right) \leq \delta \leq \min_{j : g_{ji} < 0}\left(-\frac{x_{B(j)}}{g_{ji}}\right).	
 \end{equation*}
 
-In other words, changing $b_i$ will incur changes in the value of the basic variables, and thus, we must determine the range within which all basic variables remain nonnegative (i.e., feasible).
+In other words, changing $b_i$ will change the values of the basic variables, and thus, we must determine the range within which all basic variables remain nonnegative (i.e., feasible).
 
 Let us consider a numerical example. Once again, consider the problem from Section \ref{section_611}. The optimal tableau was given by
 %TODO: Chp6: Change this to the paint example
@@ -272,7 +272,7 @@ Let us consider a numerical example. Once again, consider the problem from Secti
 	\end{tabular}	
 \end{center}
 
-Suppose that $b_1$ will change by $\delta$ in the constraint $3x_1 + 2x_2 + x_3  = 10$. Notice that the first column of $B^{-1}$ can be directly extracted from the optimal tableau and is given by $(-3,5)$. The optimal basis will remain feasible if $2 - 3\delta \geq 0$ and $2 + 5\delta \geq 0$, and thus $-2/5 \leq \delta \leq 2/3$.
+Suppose that $b_1$ changes by $\delta$ in the constraint $3x_1 + 2x_2 + x_3  = 10$. Notice that the first column of $B^{-1}$ can be directly extracted from the optimal tableau and is given by $(-3,5)$. The optimal basis will remain feasible if $2 - 3\delta \geq 0$ and $2 + 5\delta \geq 0$, and thus $-2/5 \leq \delta \leq 2/3$.
 
 Notice that this means that we can calculate the change in the objective function value as a function of $\delta \in [-2/5, 2/3]$. Within this range, the optimal cost changes as 
 %
@@ -280,12 +280,12 @@ Notice that this means that we can calculate the change in the objective functio
 	c_B^\top (b + \delta e_i) = p^\top b + \delta p_i,	
 \end{equation*}
 %
-where $p^\top = c_B ^\top B^{-1}$ is the optimal dual solution. In case the variation falls outside that range, this means that some of the basic variables will become negative. However, since the dual feasibility conditions are not affected by changes in $b_i$, one can still reutilise the basis $B$ using dual simplex to find a new optimal solution.
+where $p^\top = c_B ^\top B^{-1}$ is the optimal dual solution. If the variation falls outside that range, some of the basic variables will become negative. However, since the dual feasibility conditions are not affected by changes in $b_i$, one can still reuse the basis $B$ with the dual simplex method to find a new optimal solution.
 
 
 \subsubsection{Changes in the vector $c$}
 
-We now consider the case where variations are expected in the objective function coefficients. Suppose that some component $c_j$ becomes $c_j + \delta$. In this case, optimality conditions become a concern. Two scenarios can occur. First, it might be that the changing coefficient is associated with a variable $j \in J$ that happens to be nonbasic ($j \in I_N$) in the optimal solution. In this case, we have that optimality will be retained as long as the nonbasic variable remains ``not attractive'', i.e., the reduced cost associated with $j$ remains nonnegative. More precisely put, the basis $B$ will remain optimal if
+We now consider the case where variations are expected in the objective function coefficients. Suppose that some component $c_j$ becomes $c_j + \delta$. In this case, the optimality conditions become a concern. Two scenarios can occur. First, it might be that the changing coefficient is associated with a variable $j \in J$ that happens to be nonbasic ($j \in I_N$) in the optimal solution. In this case, we have that optimality will be retained as long as the nonbasic variable remains ``not attractive'', i.e., the reduced cost associated with $j$ remains nonnegative. More precisely put, the basis $B$ will remain optimal if
 %
 \begin{equation*}
 	(c_j + \delta) - c_BB^{-1}A_j \geq 0 \Rightarrow \delta \geq -\overline{c}_j.
@@ -294,13 +294,13 @@ We now consider the case where variations are expected in the objective function
 
 The second scenario concerns changes in variables that are basic in the optimal solution, i.e., $j \in I_B$. In that case, the optimality conditions are directly affected, meaning that we have to analyse the range of variation for $\delta$ within which the optimality conditions are maintained, i.e., the reduced costs remain nonnegative.
 
-Let $c_j$ is the coefficient of the $l^{\text{th}}$ basic variable, that is $j = B(l)$. In this case, $c_B$ becomes $c_B + \delta e_l$, meaning that all optimality conditions are simultaneously affected. Thus, we have to define a range for $\delta$ in which the condition
+Let $c_j$ be the coefficient of the $l^{\text{th}}$ basic variable, that is, $j = B(l)$. In this case, $c_B$ becomes $c_B + \delta e_l$, meaning that all optimality conditions are simultaneously affected. Thus, we have to define a range for $\delta$ in which the condition
 %
 \begin{equation*}
 	(c_B + \delta e_l)^\top B^{-1}A_i \leq c_i, \, \forall i \neq j 
 \end{equation*}
 %
-holds. Notice that we do not need to consider $j$ since $x_j$ is a basic variable, and thus, its reduced costs are assumed to remain zero.
+holds. Notice that we do not need to consider $j$ since $x_j$ is a basic variable, and thus, its reduced cost is assumed to remain zero.
 
 Considering the tableau representation, we can use the $l^{\text{th}}$ row and examine the conditions for which $\delta q_{li} \leq \overline{c}_i, \forall i \neq j$, where $q_{li}$ is the $i^{\text{th}}$ entry in the $l^{\text{th}}$ row of $B^{-1}A$.
 
@@ -322,9 +322,9 @@ First, let us consider variations in the objective function coefficients of vari
     \delta_4 \geq -\overline{c}_4 = -7. 	
 \end{equation*}
 %
-Two points to notice. First, notice that both intervals are one-sided. This means that one should only be concerned with variations that decrease the reduced cost value since increases in their value can never cause any changes in the optimality conditions. Second, notice that the allowed variation is trivially the negative value of the reduced cost. For variations that turn the reduced costs negative, the current basis can be utilised as a starting point for the primal simplex.
+There are two points to notice here. First, both intervals are one-sided. This means that one should only be concerned with variations that decrease the reduced cost value since increases in their value can never cause any changes in the optimality conditions. Second, notice that the allowed variation is trivially the negative value of the reduced cost. For variations that turn the reduced costs negative, the current basis can be used as a starting point for the primal simplex method.
 
-Now, let us consider a variation in the basic variable $x_1$. Notice that in this case, we have to analyse the impact in all reduced costs, except for $x_1$ itself. Using the tableau, we have that $q_l = [1, 0, -3, 2]$ and thus
+Now, let us consider a variation in the basic variable $x_1$. Notice that in this case, we have to analyse the impact on all reduced costs, except for $x_1$ itself. Using the tableau, we have that $q_l = [1, 0, -3, 2]$ and thus
 %
 \begin{align*}
 	& \delta_1 q_{12} \leq \overline{c}_2 \Rightarrow 0 \leq 0 \\
@@ -332,18 +332,18 @@ Now, let us consider a variation in the basic variable $x_1$. Notice that in thi
 	& \delta_1 q_{14} \leq \overline{c}_4 \Rightarrow \delta_1 \leq 7/2, 
 \end{align*}
 %
-implying that $-2/3 \leq \delta_1 \leq 7/2$. Like before, for a change outside this range, primal simplex can be readily employed.
+implying that $-2/3 \leq \delta_1 \leq 7/2$. As before, for a change outside this range, the primal simplex method can be readily employed.
 
 
 \section{Cones and extreme rays}
 
-We now change the course of our discussion towards some results that will be useful in identifying two non-ordinary situations when employing the simplex method: unboundedness and infeasibility. Typically, these are consequences of issues related to the data and/or with modelling assumptions and are challenging in that they prevent us from obtaining a solution from the model. As we will see, infeasibility and unboundedness can be identified using duality and are all connected by the notion of cones, which we formally give in Definition \ref{p1c6:def:cone}.
+We now change course and turn our discussion towards some results that will be useful in identifying two exceptional situations when employing the simplex method: unboundedness and infeasibility. Typically, these are consequences of issues with the data and/or the modelling assumptions, and they are challenging in that they prevent us from obtaining a solution from the model. As we will see, infeasibility and unboundedness can be identified using duality and are all connected by the notion of cones, which we formally define in Definition \ref{p1c6:def:cone}.
 
 \begin{definition}[Cones]\label{p1c6:def:cone}
 	A set $C \subset \reals^n$ is a cone if $\lambda x \in C$ for all $\lambda \geq 0$ and all $x \in C$.	
 \end{definition}
 
-A cone $C$ can be understood as a set formed by the nonnegative scaling of a collection of vectors $x \in C$. Notice that it implies that $ 0 \in C$. Often, it will be the case that $ 0 \in C$ is an extreme point of $C$ and in that case, we say that $C$ is \emph{pointed}. As one might suspect, in the context of linear programming, we will be mostly interested in a specific type of cone, those known are \emph{polyhedral cones}. Polyhedral cones are sets of the form 
+A cone $C$ can be understood as a set formed by the nonnegative scaling of a collection of vectors $x \in C$. Notice that this implies that $ 0 \in C$. Often, it will be the case that $ 0 \in C$ is an extreme point of $C$ and in that case, we say that $C$ is \emph{pointed}. As one might suspect, in the context of linear programming, we will be mostly interested in a specific type of cone, those known as \emph{polyhedral cones}. Polyhedral cones are sets of the form 
 %
 \begin{equation*}
 	P = \braces{x \in \reals^n : Ax \geq 0}.
@@ -360,23 +360,23 @@ Figure \ref{p1c6:fig:poly_cone} illustrates a polyhedral cone in $\reals^3$ form
 		\node (a1) at (-0.3,0.8) {$a_1$};
 		\node (a2) at (1.1,-0.4) {$a_2$};
 	\end{tikzpicture}
-	\caption{A polyhedral cone in $\reals^3$ formed by 3 half-spaces. The third (with normal vector $a_3$ perpendicular to the page plan) cannot be seen} \label{p1c6:fig:poly_cone}
+	\caption{A polyhedral cone in $\reals^3$ formed by 3 half-spaces. The third (with normal vector $a_3$ perpendicular to the plane of the page) cannot be seen} \label{p1c6:fig:poly_cone}
 \end{figure}
 %
 
-Some interesting properties can be immediately concluded regarding polyhedral cones. First, they are convex sets, since they are polyhedral sets (cf. Theorem \ref{p1c2:thm:convexity}). Also, the origin is an extreme point, and thus, polyhedral cones are always pointed. Furthermore, just like general polyhedral sets, a cone $C \in \reals^n$ will always be associated with a collection of $n$ linearly independent vectors. Corollary \ref{p1c6:cor:polyhedral_cones} summarises these points. Notice we pose it as a corollary because these are immediate consequences of Theorem \ref{p1c3:thm:exist_extreme_point}. 
+Some interesting properties of polyhedral cones follow immediately. First, they are convex sets, since they are polyhedral sets (cf. Theorem \ref{p1c2:thm:convexity}). Also, the origin is an extreme point, and thus, polyhedral cones are always pointed. Furthermore, just like general polyhedral sets, a cone $C \in \reals^n$ will always be associated with a collection of $n$ linearly independent vectors. Corollary \ref{p1c6:cor:polyhedral_cones} summarises these points. Notice that we state it as a corollary because these are immediate consequences of Theorem \ref{p1c3:thm:exist_extreme_point}. 
 
 \begin{corollary}\label{p1c6:cor:polyhedral_cones} 
-	Let $C \subset \reals^n$ be a polyhedral cone defined by constraints $\braces{a_i^\top x \geq 0}_{i =1,\dots,m}$. Then the following are equivalent
+	Let $C \subset \reals^n$ be a polyhedral cone defined by constraints $\braces{a_i^\top x \geq 0}_{i =1,\dots,m}$. Then the following are equivalent:
 	\begin{enumerate}
 		\item $0$ is an extreme point of $C$;
 		\item $C$ does not contain a line;
-		\item There exists $n$ vectors in $a_1, \dots, a_m$ that are LI.	
+		\item There exist $n$ vectors in $a_1, \dots, a_m$ that are LI.	
 	\end{enumerate}
 \end{corollary}
 
 \begin{proof}
-	The proof of Theorem \ref{p1c3:thm:exist_extreme_point} verbatim, with $P = C$.	
+	The proof of Theorem \ref{p1c3:thm:exist_extreme_point} applies verbatim, with $P = C$.	
 \end{proof}
 
 Notice that $0 \in C$ is the unique extreme point of the polyhedral cone $C$. To see that, let $0 \neq x \in C$, $x_1 = (1/2) x$ and $x_2 = (3/2)x$. Note that $x_1, x_2 \in C$, and $x \neq x_1 \neq x_2$. Setting $\lambda_1 = \lambda_2 = 1/2$, we have that $\lambda_1x_1  + \lambda_2x_2 = x$ and thus, $x$ is not an extreme point (cf. Definition \ref{p1c2:def:extreme_point}). 
@@ -395,7 +395,7 @@ We now focus on a specific type of cone, called \emph{recession cones}. In the c
 
 Notice that the definition states that a recession cone comprises all directions $d$ along which one can move from $\overline{x} \in P$ without ever leaving $P$. However, notice that the definition does not depend on $\overline{x}$, meaning that the recession cone is unique for the polyhedral set $P$, regardless of its ``origin''. Furthermore, notice that Definition \ref{c1_p6:def:recession_cone} implies that recession cones of polyhedral sets are polyhedral cones. 
 
-We say that any directions $d \in {\bf recc}(P)$ is a \emph{ray}. Thus, bounded polyhedra can be alternatively defined as polyhedral sets that do not contain rays. 
+We say that any direction $d \in {\bf recc}(P)$ is a \emph{ray}. Thus, bounded polyhedra can be alternatively defined as polyhedral sets that do not contain rays. 
 
 \begin{figure}[h]
 	\begin{tikzpicture}
@@ -404,7 +404,7 @@ We say that any directions $d \in {\bf recc}(P)$ is a \emph{ray}. Thus, bounded 
 	\caption{Representation of the recession cone of a polyhedral set} \label{p1c6:fig:recession_cone}	
 \end{figure}
 
-Figure \ref{p1c6:fig:recession_cone} illustrates the concept of recession cones. Notice that the cone is purposely placed in several places to illustrate the independence of the point $\overline{x} \in P$.
+Figure \ref{p1c6:fig:recession_cone} illustrates the concept of recession cones. Notice that the cone is deliberately drawn in several places to illustrate its independence of the point $\overline{x} \in P$.
 
 Finally, the recession cone for a standard form polyhedral set $P = \braces{x \in \reals^n : Ax = b, x \geq 0}$ is given by 
 %
@@ -421,7 +421,7 @@ To identify unboundedness in linear programming problems, we must check for the 
 	Let $C \subset \reals^n$ be a nonempty polyhedral cone. A nonzero $x \in C$ is an extreme ray if there are $n-1$ linearly independent active constraints at $x$.
 \end{definition} 
 
-Notice that we are interested in extreme rays of the recession cone ${\bf recc} (P)$ of the polyhedral set $P$. However, it is typical to say that they are extreme rays of $P$. Figure \ref{p1c6:fig:extreme_rays} illustrates the concept of extreme rays in polyhedral cones.
+Notice that we are interested in extreme rays of the recession cone ${\bf recc} (P)$ of the polyhedral set $P$. However, it is common to say that they are extreme rays of $P$. Figure \ref{p1c6:fig:extreme_rays} illustrates the concept of extreme rays in polyhedral cones.
 
 \begin{figure}[h]
 	\begin{tikzpicture}
@@ -441,7 +441,7 @@ Notice that we are interested in extreme rays of the recession cone ${\bf recc} 
 Notice that, just like extreme points, the number of extreme rays is finite by definition. In fact, we say that two extreme rays are equivalent if they are positive multiples corresponding to the same $n-1$ linearly independent active constraints.
 
 
-The existence of extreme rays can be used to verify unboundedness in linear programming problems. The mere existence of extreme rays does not suffice since unboundedness is a consequence of the extreme ray being a direction of improvement for the objective function. To demonstrate this, let us first describe unboundedness in polyhedral cones, which we can then use to show the unboundedness in polyhedral sets.
+The existence of extreme rays can be used to verify unboundedness in linear programming problems. The mere existence of extreme rays does not suffice, since unboundedness is a consequence of the extreme ray being a direction of improvement for the objective function. To demonstrate this, let us first describe unboundedness in polyhedral cones, which we can then use to show unboundedness in polyhedral sets.
 
 \begin{theorem}[Unboundedness in polyhedral cones]\label{p1c6:thm:unb_cones}
 	Let $P : \mini\braces{c^\top x : x \in C}$, with \linebreak $C = \braces{a_i^\top x \geq 0, i \in [m]}$. The optimal value is equal to $-\infty$ if and only if some extreme ray $d \in C$ satisfies $c^\top d < 0$.
@@ -450,7 +450,7 @@ The existence of extreme rays can be used to verify unboundedness in linear prog
 \begin{proof}
 	If $c^\top d < 0$, then $P$ is unbounded, since $c^\top x \rightarrow -\infty$ along $d$. Also, there exists some $x \in C$ for which $c^\top x < 0$ can be scaled to -1.
 	
-	Let $P = \braces{x \in \reals^n : a_i^\top x \geq 0, i =1,\dots,m , c^\top x = -1}$. Since $0 \in C$, $P$ has at least one extreme point and thus $\braces{a_i}_{i=1}^m$ span $\reals^n$ (cf. Theorem \ref{p1c3:thm:exist_extreme_point}). Let $d$ be one of those. As we have $n$ linearly-independent active constraints at $d$, $n-1$ of the constraints $\braces{a_i^\top x \geq 0}_{i =1}^m$ must be active (plus $c^\top x = -1$), and thus $d$ is an extreme ray.
+	Let $P = \braces{x \in \reals^n : a_i^\top x \geq 0, i =1,\dots,m , c^\top x = -1}$. Since $0 \in C$, $P$ has at least one extreme point and thus $\braces{a_i}_{i=1}^m$ span $\reals^n$ (cf. Theorem \ref{p1c3:thm:exist_extreme_point}). Let $d$ be one of these extreme points. As we have $n$ linearly independent active constraints at $d$, $n-1$ of the constraints $\braces{a_i^\top x \geq 0}_{i =1}^m$ must be active (plus $c^\top x = -1$), and thus $d$ is an extreme ray.
 \end{proof}
 
 We can now expand the result to general polyhedral sets.
@@ -466,9 +466,9 @@ We can now expand the result to general polyhedral sets.
 	The existence of at least one extreme point for $P$ implies that the rows $\braces{a_i}_{i=1,\dots,m}$ of $A$ span $\reals^n$ and  ${\bf recc}(X) \hspace{-3pt} =  \hspace{-3pt}\braces{x \in \reals^n : Ax \geq 0}$ is pointed. Thus, by Theorem \ref{p1c6:thm:unb_cones} there exists $d$ such that $c^\top d < 0$. \qedhere
 \end{proof}
 
-We now focus on how this can be utilised in the context of the simplex method. It turns out that once unboundedness is identified in the simplex method, one can extract the extreme ray causing the said unboundedness. In fact, most professional-grade solvers are capable of returning extreme (or unbounded) rays, which is helpful in the process of understanding the causes for unboundedness in the model. We will also see in the next chapter that these extreme rays are also used in the context of specialised solution methods.
+We now focus on how this can be used in the context of the simplex method. It turns out that once unboundedness is identified in the simplex method, one can extract the extreme ray causing it. In fact, most professional-grade solvers are capable of returning extreme (or unbounded) rays, which helps to understand the causes of unboundedness in the model. We will also see later that these extreme rays play a role in specialised solution methods.
 
-To see that is possible, let $P : \mini\braces{c^\top x : x \in X}$ with $X = \braces{x \in \reals^n : Ax = b, x \geq 0}$ and assume that, for a given basis $B$, we conclude that the optimal value is $-\infty$, that is, the problem is unbounded. In the context of the simplex method, this implies that we found a nonbasic variable $x_j$ for which the reduced cost $\overline{c}_j < 0$ and the $j^\text{th}$ column of $B^{-1}A_j$ has no positive coefficient. Nevertheless, we can still form the feasible direction $d= [d_B ~ d_N]$ as before, with
+To see that this is possible, let $P : \mini\braces{c^\top x : x \in X}$ with $X = \braces{x \in \reals^n : Ax = b, x \geq 0}$ and assume that, for a given basis $B$, we conclude that the optimal value is $-\infty$, that is, the problem is unbounded. In the context of the simplex method, this implies that we found a nonbasic variable $x_j$ for which the reduced cost $\overline{c}_j < 0$ and the $j^\text{th}$ column of $B^{-1}A_j$ has no positive coefficient. Nevertheless, we can still form the feasible direction $d= [d_B ~ d_N]$ as before, with
 %
 \begin{equation*}
 	d_B = -B^{-1}A_j \text{ and } 
@@ -478,25 +478,25 @@ To see that is possible, let $P : \mini\braces{c^\top x : x \in X}$ with $X = \b
  	\end{cases}
 \end{equation*}
 %
-This direction $d$ is precisely an extreme ray for $P$. To see that, first, notice that $Ad = 0$ and $d \geq 0$, thus	$d \in {\bf recc}(X)$. Moreover, there are $n-1$ active constraints at $d$: $m$ in $Ad = 0$ and $n-m-1$ in $d_i = 0$ for $i \in I_N \setminus \braces{j}$. The last thing to notice is that $\overline{c}_j = c^\top d < 0$, which shows the unboundedness in the direction $d$. 
+This direction $d$ is precisely an extreme ray for $P$. To see that, first notice that $Ad = 0$ and $d \geq 0$, thus	$d \in {\bf recc}(X)$. Moreover, there are $n-1$ active constraints at $d$: $m$ in $Ad = 0$ and $n-m-1$ in $d_i = 0$ for $i \in I_N \setminus \braces{j}$. The last thing to notice is that $\overline{c}_j = c^\top d < 0$, which shows the unboundedness in the direction $d$. 
 
  
 
 \subsection{Farkas' lemma}
 
-We now focus on the idea of generating certificates of infeasibility for linear programming problems. That is, we show that if a problem $P$ is infeasible, then there is a structure that can be identified to certify the infeasibility. To see how this works, consider the two polyhedral sets
+We now turn to the idea of generating certificates of infeasibility for linear programming problems. That is, we show that if a problem $P$ is infeasible, then there is a structure that can be identified to certify the infeasibility. To see how this works, consider the two polyhedral sets
 %
 \begin{align*}
 	&X = \braces{x \in \reals^n : Ax = b,  x \geq 0} \text{ and } \\ 
 	&Y = \braces{p \in \reals^m : p^\top A x \geq 0, p^\top b < 0}.
 \end{align*}
 %
-If there exists any $p \in Y$, then there is no $x \in X$ for which $p^\top Ax = p^\top b$ (and in turn $Ax = b$) holds. Thus, $X$ must be empty. Notice that this can be used to infer that a problem $P$ with a feasibility set represented by $X$ prior to solving $P$ itself, by means of solving the \emph{feasibility problem} of finding a vector $p \in Y$. 
+If there exists any $p \in Y$, then there is no $x \in X$ for which $p^\top Ax = p^\top b$ (and in turn $Ax = b$) holds. Thus, $X$ must be empty. Notice that this can be used to infer that a problem $P$ whose feasibility set is represented by $X$ is infeasible before solving $P$ itself, by solving the \emph{feasibility problem} of finding a vector $p \in Y$. 
 
-We now pose this relationship more formally via a result generally known as the Farkas' lemma.
+We now state this relationship more formally via a result generally known as Farkas' lemma.
 
 \begin{theorem}[Farkas' lemma] \label{p1c6:thm:farkas}
-	Let $A$ be a $m \times n$ matrix and $b \in \reals^m$. Then, exactly one of the following statements hold
+	Let $A$ be an $m \times n$ matrix and $b \in \reals^m$. Then, exactly one of the following statements holds:
 	\begin{enumerate}
 		\item[(1)] There exists some $x \geq 0$ such that $Ax = b$;
 		\item[(2)] there exists some vector $p$ such that $p^\top A \geq 0$, $p^\top b < 0$. 
@@ -506,10 +506,10 @@ We now pose this relationship more formally via a result generally known as the 
 \begin{proof}
 	Assume that (1) is satisfied. If $p^\top A \geq 0$, then $p^\top b =$ $p^\top Ax \geq 0$, which violates (2).
 	
-	Now, consider the primal-dual pair $P : \mini\braces{0^\top x : Ax = b, x \geq 0}$ and $D : \maxi\hspace{-2pt}\braces{p^\top b : p^\top A \leq 0}$. Being $P$ infeasible, $D$ must be unbounded (instead of infeasible) since $p = 0$ is feasible for $D$. Thus, there exists $\bar{p}\neq 0$ such that $\bar{p}^\top A \leq 0$ and $\bar{p}^\top b > 0$. Multiply both with $-1$ and write $p=-\bar{p}$. Now this $p$ satisfies (2). 	
+	Now, consider the primal-dual pair $P : \mini\braces{0^\top x : Ax = b, x \geq 0}$ and $D : \maxi\hspace{-2pt}\braces{p^\top b : p^\top A \leq 0}$. Since $P$ is infeasible, $D$ must be unbounded (instead of infeasible) since $p = 0$ is feasible for $D$. Thus, there exists $\bar{p}\neq 0$ such that $\bar{p}^\top A \leq 0$ and $\bar{p}^\top b > 0$. Multiplying both inequalities by $-1$ and writing $p=-\bar{p}$, we obtain a vector $p$ that satisfies (2). 	
 \end{proof}
 
-The Farkas' lemma has a nice geometrical interpretation that represents the mutually exclusive relationship between the two sets. For that, notice that we can think of $b$ as being a conic combination of the columns $A_j$ of $A$, for some $x \ge 0$. If that cannot be the case, then there exists a hyperplane that separates $b$ and the cone formed by the columns of $A$, $C=\braces{y \in \reals^m : y = Ax}$. This is illustrated in Figure \ref{p1c6:fig:farkas}. Notice that the separation caused by such a hyperplane with normal vector $p$ implies that $p^\top Ax \geq 0$ and $p^\top b < 0$, i.e., $Ax$ and $b$ are on the opposite sides of the hyperplane. 
+Farkas' lemma has a nice geometrical interpretation that represents the mutually exclusive relationship between the two sets. For that, notice that we can think of $b$ as being a conic combination of the columns $A_j$ of $A$, for some $x \ge 0$. If that cannot be the case, then there exists a hyperplane that separates $b$ and the cone formed by the columns of $A$, $C=\braces{y \in \reals^m : y = Ax}$. This is illustrated in Figure \ref{p1c6:fig:farkas}. Notice that the separation caused by such a hyperplane with normal vector $p$ implies that $p^\top Ax \geq 0$ and $p^\top b < 0$, i.e., $Ax$ and $b$ are on opposite sides of the hyperplane. 
 
 \begin{figure}[H]
 	\begin{tikzpicture}

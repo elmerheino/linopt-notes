@@ -1,4 +1,4 @@
-A paper company has a supply of $P = \{1,\dots,p\}$ large rolls of paper, each of width $W\in \integers_+$. The company has $M = \{1,\dots,m\}$ customers. Each customer $i\in M$ has a demand of $n_i\in \integers_+$ paper stripes of width $w_i \in \integers_+$ with $w_i \leq W$. The company seeks to satisfy customer demands while minimizing the total number of large paper rolls used. We assume that the company has enough rolls $p \in \integers_+$ to satisfy all customer demands. For example, we can assume that
+A paper company has a supply of $P = \{1,\dots,p\}$ large rolls of paper, each of width $W\in \integers_+$. The company has $M = \{1,\dots,m\}$ customers. Each customer $i\in M$ has a demand of $n_i\in \integers_+$ paper strips of width $w_i \in \integers_+$ with $w_i \leq W$. The company seeks to satisfy customer demands while minimising the total number of large paper rolls used. We assume that the company has enough rolls $p \in \integers_+$ to satisfy all customer demands. For example, we can assume that
 
 \[
 p = \sum_{i\in M} \lceil \frac{n_i}{\lfloor W/w_i \rfloor} \rceil.
@@ -11,10 +11,10 @@ This problem is called the Cutting Stock (CS) problem.
 
 \begin{enumerate}[itemsep=0pt]
 \item $y_j\in \{0,1\}$ for all large paper rolls $j \in P$, with $y_j = 1$ if paper roll $j$ is used and \lb $y_j = 0$ otherwise.
-\item $x_{ij} \in \integers_+$ for all customers $i\in M$ and paper rolls $j \in P$, where $x_{ij}$ is equal to the number of stripes of width $w_i$ cut from a large paper roll $j$.
+\item $x_{ij} \in \integers_+$ for all customers $i\in M$ and paper rolls $j \in P$, where $x_{ij}$ is equal to the number of strips of width $w_i$ cut from a large paper roll $j$.
 \end{enumerate}
 
-Use two sets of constraints: \emph{demand constraints} imposing that number of stripes cut for each customer $i\in M$ is at least $n_i$, and \emph{capacity constraints} imposing that sum of stripe widths $\sum_{i\in M} w_i x_{ij}$ cut from each paper roll $j\in \{1,\dots,P\}$ is smaller than maximum width $W$.
+Use two sets of constraints: \emph{demand constraints} imposing that the number of strips cut for each customer $i\in M$ is at least $n_i$, and \emph{capacity constraints} imposing that the sum of strip widths $\sum_{i\in M} w_i x_{ij}$ cut from each paper roll $j\in \{1,\dots,P\}$ does not exceed the maximum width $W$.
 \item[(b)] Show that the optimal cost $z_{LP}$ of the linear programming relaxation $LP$ of the problem $IP$ in part (a) is
 
 \[

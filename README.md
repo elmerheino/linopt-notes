@@ -14,7 +14,7 @@ This repository contains the lecture notes that have been prepared for graduate-
 - Bertsimas and Tsitsiklis (2008), Introduction to Linear Optimization, 2nd edition, Athena Scientific
 - Wolsey (2020), Integer Programming, 2nd edition, Wiley
 
-Though I wrote those, these were improved by the work of many people to whom I am forever thankful, including but not limited to:
+Though I wrote them, they were improved by the work of many people to whom I am forever thankful, including but not limited to:
 - Juho Andelmin
 - Nikita Belyak
 - Lucas Condeixa
@@ -24,7 +24,7 @@ Though I wrote those, these were improved by the work of many people to whom I a
 
 ## Contributing
 
-The material is constantly developing and therefore, subject to error and typos. If you find anything that you suspect to be a problem, please post an [issue](https://github.com/gamma-opt/linopt-notes/issues) describing where the problem is and how to solve it. Even better, if you are confident with Githb (or would like to try it out) you can file a [pull request](https://github.com/gamma-opt/linopt-notes/pulls) directly! 
+The material is constantly developing and is therefore subject to errors and typos. If you find anything that you suspect to be a problem, please post an [issue](https://github.com/gamma-opt/linopt-notes/issues) describing where the problem is and how to solve it. Even better, if you are confident with GitHub (or would like to try it out) you can file a [pull request](https://github.com/gamma-opt/linopt-notes/pulls) directly! 
 
 
 ## License

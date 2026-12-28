@@ -1,4 +1,4 @@
-Consider a wholesaler company planning to structure its supply chain to the retailers of a given product. The company needs to distribute the production from many suppliers to a collection of distribution points from which the retailers can collect as much product as they need for a certain period. By default, a pay-as-you-consume contract between wholesaler and retailers is signed and, therefore, the demand at each point is unknown at the moment of shipping. Consider there is no penalty for any unfulfilled demand and any excess must be discarded from one period to the other. The following parameters are given:
+Consider a wholesaler company planning to structure its supply chain to the retailers of a given product. The company needs to distribute the production from many suppliers to a collection of distribution points from which the retailers can collect as much product as they need for a certain period. By default, a pay-as-you-consume contract between wholesaler and retailers is signed and, therefore, the demand at each point is unknown at the moment of shipping. Consider there is no penalty for any unfulfilled demand and any excess must be discarded from one period to the next. The following parameters are given:
 
 \begin{itemize}
 	\item $B_i$: production cost at supplier $i$
@@ -19,7 +19,7 @@ Let the variables be:
 	\item $r_j$: amount pre-allocated in the distribution point $j$
 \end{itemize}
 
-The model for minimising the cost (considering revenue as a negative cost) is given below,
+The model for minimising the cost (considering revenue as a negative cost) is given below:
 %
 \begin{align*}
 	\mini & \sum\limits_{i \in I} B_i p_i + \sum\limits_{i \in I, j \in J} T_{ij} t_{ij} + \sum\limits_{s \in S} P_s \left( \sum\limits_{j \in J} (-R_j l_{js} + W_j w_{js}) \right)                  \\
@@ -34,4 +34,4 @@ The model for minimising the cost (considering revenue as a negative cost) is gi
 	     & l_{js}, w_{js} \geq 0, \                     \forall j \in J, \forall s \in S. 
 \end{align*}
 
-Solve an instance of the wholesaler's distribution problem proposed using Benders decomposition. 
+Solve an instance of the proposed wholesaler's distribution problem using Benders decomposition. 

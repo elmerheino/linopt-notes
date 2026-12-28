@@ -1,43 +1,43 @@
 \section{What is optimisation?}
 
-Optimisation is one of these words that has many meanings, depending on the context you take as a reference. In the context of this book, optimisation refers to \emph{mathematical optimisation}, which is a discipline of applied mathematics.
+Optimisation is one of those words that carries many meanings, depending on the context you take as a reference. In this book, optimisation refers to \emph{mathematical optimisation}, a discipline of applied mathematics.
 
-In mathematical optimisation, we build upon concepts and techniques from calculus, analysis, linear algebra, and other domains of mathematics to develop methods to find values for variables (or solutions) within a given domain that maximise (or minimise) the value of a function. Specifically, we are trying to solve the following general problem:
+In mathematical optimisation, we build upon concepts and techniques from calculus, analysis, linear algebra, and other areas of mathematics to develop methods that find values for variables (or solutions), within a given domain, that maximise (or minimise) the value of a function. Specifically, we are trying to solve the following general problem:
 %
 \begin{align}
     \mini & f(x) \label{c1:eq:opt_prob} \\
     \st   & x \in X. \nonumber
 \end{align}
 %
-That is, we would like to find the solution $x$ that \emph{minimises} the value of the \emph{objective function} $f$, such that (s.t.) $x$ belongs to the \emph{feasibility set} $X$. In a general sense, problems like this can be solved by employing the following strategy:
+That is, we would like to find the solution $x$ that \emph{minimises} the value of the \emph{objective function} $f$, such that (s.t.) $x$ belongs to the \emph{feasibility set} $X$. Broadly speaking, problems like this can be solved with the following two-step strategy:
 %
 \begin{enumerate}
-    \item Analysing properties of the function $f(x)$ under specific domains and deriving the conditions that must be satisfied such that a point $x$ is a candidate optimal point.
-    \item Applying numerical methods that iteratively search for points satisfying these conditions. 
+    \item Analysing the properties of the function $f(x)$ over specific domains and deriving the conditions that a point $x$ must satisfy to be a candidate optimal point.
+    \item Applying numerical methods that iteratively search for points satisfying these conditions.
 \end{enumerate}
 %
-This idea is central to several knowledge domains and is often described with area-specific nomenclature. Fields such as economics, engineering, statistics, machine learning, and, perhaps more broadly, operations research are intensive users and developers of optimisation theory and applications. 
+This idea is central to many fields of knowledge, each of which tends to describe it in its own vocabulary. Economics, engineering, statistics, machine learning, and, perhaps most broadly of all, operations research are intensive users and developers of optimisation theory and its applications.
 
 \subsection{Mathematical programming and optimisation}
 
-Operations research and mathematical optimisation are somewhat intertwined, as they both were born around a similar circumstance. %(Include something on the history of OR)
+Operations research and mathematical optimisation are closely intertwined, as both were born out of similar circumstances. %(Include something on the history of OR)
 
-I personally like to separate \emph{mathematical programming} from (mathematical) \emph{optimisation}. Mathematical programming is a modelling paradigm in which we rely on (very powerful) analogies to model \emph{real-world} problems. In that, we look at a given decision problem considering that:
+I personally like to separate \emph{mathematical programming} from (mathematical) \emph{optimisation}. Mathematical programming is a modelling paradigm in which we rely on (very powerful) analogies to model \emph{real-world} problems. To do so, we look at a given decision problem as follows:
 %
 \begin{itemize}
-    \item \emph{variables} represent \emph{decisions}, as in a business decision or a course of action. Examples include setting the parameters of (e.g., prediction) models, production systems layouts, geometries of structures, topologies of networks, and so forth; 
-    \item \emph{domain} represents business rules or \emph{constraints}, representing logic relations, design or engineering limitations, requirements, and such; 
-    \item \emph{objective function} is a function that provides a measure of solution quality.  
+    \item \emph{variables} represent \emph{decisions}, such as a business decision or a course of action. Examples include setting the parameters of (e.g., prediction) models, the layouts of production systems, the geometries of structures, the topologies of networks, and so forth;
+    \item the \emph{domain} represents business rules or \emph{constraints}, such as logical relations, design or engineering limitations, and other requirements;
+    \item the \emph{objective function} provides a measure of solution quality.
 \end{itemize}
 %    
-With these in mind, we can represent the decision problem as a \emph{mathematical programming model} of the form of \eqref{c1:eq:opt_prob} that can be solved using \emph{optimisation} methods. From now on, we will refer to this specific class of models as mathematical optimisation models or optimisation models for short. We will also use the term \emph{solve the problem} to refer to the task of finding optimal solutions to optimisation models.
+With these in mind, we can represent the decision problem as a \emph{mathematical programming model} of the form \eqref{c1:eq:opt_prob}, which can then be solved using \emph{optimisation} methods. From now on, we will refer to this specific class of models as mathematical optimisation models, or optimisation models for short. We will also use the phrase \emph{solve the problem} to refer to the task of finding optimal solutions to optimisation models.
 
-This book mostly focuses on the optimisation techniques employed to find optimal solutions for these models. As we will see, depending on the nature of the functions that are used to formulate the model, some methods might be more or less appropriate. Further complicating the issue, for models of a given nature, there might be alternative algorithms that can be employed, with no generalised consensus on whether one method is generally better performing than another, which is one of the aspects that make optimisation so exciting and multifaceted when it comes to alternative approaches. I hope that this makes more sense as we progress through the chapters. 
+This book focuses mostly on the optimisation techniques used to find optimal solutions for these models. As we will see, depending on the nature of the functions used to formulate a model, some methods are more appropriate than others. To complicate matters further, even for models of a given nature there may be several competing algorithms, with no general consensus on whether one of them performs better than another. This wealth of alternative approaches is one of the things that makes optimisation so exciting and multifaceted. I hope this will make more sense as we progress through the chapters.
 
 
 \subsection{Types of mathematical optimisation models}
 
-In general, the simpler the assumptions on the parts forming the optimisation model, the more efficient the methods to solve such problems. 
+In general, the simpler the assumptions we make about the parts of an optimisation model, the more efficient the methods for solving it.
 
 Let us define some additional notation that we will use from now on. Consider a model in the general form
 %
@@ -50,35 +50,35 @@ Let us define some additional notation that we will use from now on. Consider a 
 %
 where $f: \reals^n \to \reals$ is the objective function, $g:\reals^n \to \reals^m$ is a collection of $m$ inequality constraints and $h: \reals^n \to \reals^l$ is a collection of $l$ equality constraints, and the notation $[n]$ indicates the set of indices $\braces{1,\dots,n}$.
 
-In fact, every inequality constraint can be represented by an equality constraint by making $h_i(x) = g_i(x) + x_{n+1}$ and augmenting the decision variable vector $x \in \reals^n$ to include the slack variable $x_{n+1}$. However, since these constraints behave very differently from an algorithmic standpoint, we will explicitly represent both whenever necessary.
+In fact, every inequality constraint can be represented by an equality constraint by setting $h_i(x) = g_i(x) + x_{n+1}$ and augmenting the decision variable vector $x \in \reals^n$ to include the slack variable $x_{n+1}$. However, since these constraints behave very differently from an algorithmic standpoint, we will explicitly represent both whenever necessary.
 
-The most general types of models are the following. We also use this as an opportunity to define some (admittedly confusing) nomenclature from the field of operations research that we will be using in these notes.
+The most general types of models are listed below. We also take this opportunity to introduce some (admittedly confusing) nomenclature from the field of operations research that we will be using in these notes.
 %
 \begin{enumerate}
-    \item \emph{Unconstrained models:} in these, the set $X = \reals^n$ and $m=l=0$. These are prominent in, e.g., machine learning and statistics applications, where $f$ represents a measure of model fitness or prediction error.  
-    \item \emph{Linear programming (LP):} presumes linear objective function $f(x) = c^\top x$ and affine constraints $g$ and $h$, i.e., of the form $a_i^\top x - b_i$, with $a_i \in \reals^n$ and $b \in \reals$. Normally, $X = \braces{x \in \reals^n \mid x_j \geq 0, ~\forall j \in [n]}$ enforce that the domain of the decision variables is the nonnegative orthant.
+    \item \emph{Unconstrained models:} in these, the set $X = \reals^n$ and $m=l=0$. Such models are prominent in, e.g., machine learning and statistics applications, where $f$ represents a measure of model fitness or prediction error.  
+    \item \emph{Linear programming (LP):} presumes a linear objective function $f(x) = c^\top x$ and affine constraints $g$ and $h$, i.e., of the form $a_i^\top x - b_i$, with $a_i \in \reals^n$ and $b \in \reals$. Normally, $X = \braces{x \in \reals^n \mid x_j \geq 0, ~\forall j \in [n]}$ enforces that the domain of the decision variables is the nonnegative orthant.
     \item \emph{Nonlinear programming (NLP):} some or all of the functions $f$, $g$, and $h$ are nonlinear.
-    \item \emph{Mixed-integer (linear) programming (MIP):} consists of an LP in which some (or all, being then simply integer programming) of the variables are constrained to be integers. In other words, $X \subseteq \reals^k \times \integers^{n-k}$. Very frequently, the integer variables are constrained to be binary terms, i.e., $x_i \in \braces {0,1}$, $\forall i \in  [n-k]$ and are meant to represent true-or-false or yes-or-no conditions.
-    \item \emph{Mixed-integer nonlinear programming (MINLP):} are the intersection of MIPs and NLPs.  
+    \item \emph{Mixed-integer (linear) programming (MIP):} consists of an LP in which some of the variables are constrained to be integers (if all of them are, it is called simply integer programming). In other words, $X \subseteq \reals^k \times \integers^{n-k}$. Very frequently, the integer variables are further constrained to be binary, i.e., $x_i \in \braces {0,1}$, $\forall i \in  [n-k]$, and are meant to represent true-or-false or yes-or-no conditions.
+    \item \emph{Mixed-integer nonlinear programming (MINLP):} these lie at the intersection of MIPs and NLPs.  
 \end{enumerate}
 
-{\bf Remark:} notice that we use the vector notation $c^\top x = \sum_{j \in J} c_j x_j$, with $J = \braces{1,\dots,N}$. This is just a convenience for keeping the notation compact. 
+{\bf Remark:} notice that we use the vector notation $c^\top x = \sum_{j \in J} c_j x_j$, with $J = \braces{1,\dots,N}$. This is simply a convenient way of keeping the notation compact.
 
 
 \section{Linear programming applications}
 
-We will consider now a few examples of linear programming models with a somewhat general structure. Many of these examples have features that can be combined into more general models.
+We will now consider a few examples of linear programming models with a somewhat general structure. Many of them have features that can be combined to build even more general models.
 
 
 \subsection{Resource allocation} \label{section_121}
 
-Most linear programming (LP) problems can be interpreted as a \emph{resource allocation} problem. In that, we are interested in defining an optimal allocation of resources (i.e., a plan) that maximises return or minimises costs and satisfies allocation rules. 
+Most linear programming (LP) problems can be interpreted as \emph{resource allocation} problems. In these, we are interested in finding an optimal allocation of resources (i.e., a plan) that maximises returns or minimises costs while satisfying the allocation rules.
 
-Specifically, let $I = \braces{1, \dots, m}$ be a set of resources that can be combined to produce products in the set $J = \braces{1, \dots, n}$. Assume that we are given a return $c_j$ per unit of product $j$, $\forall j \in J$, and a list of $a_{ij}$, $\forall i \in I, \forall j \in J$, describing which and how much of the resources $i \in I$ are required for making product $j \in J$. Assume that the availability $b_i$ of resource $i$, $\forall i\in I$, is known. 
+Specifically, let $I = \braces{1, \dots, m}$ be a set of resources that can be combined to produce products in the set $J = \braces{1, \dots, n}$. Assume that we are given a return $c_j$ per unit of product $j$, $\forall j \in J$, and a list of $a_{ij}$, $\forall i \in I, \forall j \in J$, describing which of the resources $i \in I$ are required, and how much of each, to make product $j \in J$. Assume also that the availability $b_i$ of resource $i$, $\forall i\in I$, is known. 
 
-Our objective is to define the amounts $x_j$ representing the production of $j \in J$. We would like to define those in a way that we optimise the resource allocation plan performance (in our case, maximise the return from the production quantities $x_j$) while making sure the resources needed for production do not exceed the availability of resources. For that, we need to define: 
+Our objective is to determine the amounts $x_j$ representing the production of $j \in J$. We would like to choose them so as to optimise the performance of the resource allocation plan (in our case, to maximise the return from the production quantities $x_j$) while making sure that the resources needed for production do not exceed those available. For that, we need to define two ingredients.
 
-The \emph{objective function}, which measures the \emph{quality} of a production plan. In this case, the total return for a given plan is given by:
+The first is the \emph{objective function}, which measures the \emph{quality} of a production plan. In this case, the total return of a given plan is:
 %
 \begin{equation*}
 	\maxi \sum_{j \in J}c_jx_j \Rightarrow c^\top x,
@@ -86,13 +86,13 @@ The \emph{objective function}, which measures the \emph{quality} of a production
 %
 where $c = [c_1, \dots, c_{N}]^\top$ and $x = [x_1, \dots, x_{N}]^\top$ are $n$-sized vectors. Notice that $c^\top x$ denotes the inner (or dot) product. The transpose sign $^\top$ is meant to reinforce that we see our vectors as column vectors unless otherwise stated.
 
-Next, we need to define \emph{constraints} that state the conditions for a plan to be \emph{valid}. In this context, a valid plan is a plan that does not utilise more than the amount of available resources $b_i$, $\forall i \in I$. This can be expressed as the collection (one for each $i \in I$) of affine (more often wrongly called, as we will too, linear) inequalities
+Next, we need to define the \emph{constraints} that state the conditions for a plan to be \emph{valid}. In this context, a valid plan is one that does not use more than the available amount $b_i$ of each resource, $\forall i \in I$. This can be expressed as a collection (one for each $i \in I$) of affine (often wrongly called linear, as we will call them too) inequalities
 %
 \begin{equation*}
 	\st \sum_{j \in J} a_{ij}x_j \leq b_i, \forall i \in I	\Rightarrow	Ax \leq b,
 \end{equation*}
 %
-where $a_{ij}$ are the components of the $m \times n$ matrix $A$ and $b = [b_1,\dots, b_m]^\top$. Furthermore, we also must require that $x_i \geq 0$, $\forall i \in I$.                                                                                                         
+where $a_{ij}$ are the components of the $m \times n$ matrix $A$ and $b = [b_1,\dots, b_m]^\top$. Furthermore, we must also require that $x_i \geq 0$, $\forall i \in I$.                                                                                                         
 
 Combining the above, we obtain the generic formulation that will be used throughout this text to represent linear programming models:
 %
@@ -108,11 +108,11 @@ Combining the above, we obtain the generic formulation that will be used through
 
 \subsubsection{Illustrative example: the paint factory problem \cite{taha2003operations}}
  
-Let us work on a more specific example that will be useful for illustrating some important concepts related to the geometry of linear programming problems.
+Let us work through a more specific example, which will be useful for illustrating some important concepts related to the geometry of linear programming problems.
 
-Let us consider a paint factory that produces \emph{exterior} and \emph{interior paint} from raw materials \emph{M1} and \emph{M2}. The \emph{maximum demand} for interior paint is 2 tons/day. Moreover, the amount of interior paint produced \emph{cannot exceed} that of exterior paint by more than 1 ton/day. 
+Consider a paint factory that produces \emph{exterior} and \emph{interior paint} from two raw materials, \emph{M1} and \emph{M2}. The \emph{maximum demand} for interior paint is 2 tons/day. Moreover, the amount of interior paint produced \emph{cannot exceed} that of exterior paint by more than 1 ton/day.
 
-Our goal is to determine the optimal paint production plan. Table \ref{c1:tab:paint_factory_problem_data} summarises the data to be considered. Notice the constraints that must be imposed to represent the daily availability of paint.
+Our goal is to determine the optimal paint production plan. Table \ref{c1:tab:paint_factory_problem_data} summarises the data to be considered. Notice the constraints that must be imposed to represent the daily availability of raw materials.
 
 \begin{table}[h]
 	\begin{tabular}{rccc} \hline
@@ -125,9 +125,9 @@ Our goal is to determine the optimal paint production plan. Table \ref{c1:tab:pa
 	\caption{Paint factory problem data} \label{c1:tab:paint_factory_problem_data}
 \end{table}
 
-The paint factory problem is an example of a resource allocation problem. Perhaps one aspect that is somewhat dissimilar is the constraint representing the production rules regarding the relative amounts of exterior and interior paint. Notice, however, that this type of constraint also has the same format as the more straightforward resource allocation constraints.  
+The paint factory problem is an example of a resource allocation problem. Perhaps the one aspect that looks somewhat different is the constraint representing the production rule on the relative amounts of exterior and interior paint. Notice, however, that this type of constraint has the same format as the more straightforward resource allocation constraints.
 
-Let $x_1$ be the amount produced of exterior paint (in tons) and $x_2$ the amount of interior paint. The complete model that optimises the daily production plan of the paint factory is:
+Let $x_1$ be the amount of exterior paint produced (in tons) and $x_2$ the amount of interior paint. The complete model that optimises the daily production plan of the paint factory is:
 %
 \begin{align*}
 	\maxi z = \ & 5x_1 + 4x_2 \\
@@ -138,7 +138,7 @@ Let $x_1$ be the amount produced of exterior paint (in tons) and $x_2$ the amoun
 	& x_1, x_2 \geq 0.
 \end{align*}
 %
-Notice that paint factory model can also be \emph{compactly represented} as in \eqref{c1:eq:LP}, where
+Notice that the paint factory model can also be \emph{compactly represented} as in \eqref{c1:eq:LP}, where
 %
 \begin{equation*}
 	c = [5, 4], \ x = [x_1, x_2], \ A = \begin{bmatrix} 6 & 4 \\ 1 & 2 \\ -1 & 1 \\0 & 1 \end{bmatrix}, \text{ and } b = [24, 6, 1, 2].	
@@ -148,7 +148,7 @@ Notice that paint factory model can also be \emph{compactly represented} as in \
 
 \subsection{Transportation problem}
 
-Another important class of linear programming problems is those known as transportation problems. These problems are often modelled using the abstraction of graphs since they consider a network of nodes and arcs through which some flow must be optimised. Transportation problems have several important characteristics that can be exploited to design specialised algorithms, the so-called \emph{network simplex} method. Although we will not discuss network simplex in this text, the simplex method (and its variant, the dual simplex method) will be at the centre of our developments later on. %Also, modern solvers have increasingly relegated transport simplex methods in their development, as dual simplex has consistently been shown to perform similarly in the context of transportation problems, despite being a far more general method. 
+Another important class of linear programming problems is known as transportation problems. These are often modelled using the abstraction of graphs, since they consider a network of nodes and arcs through which some flow must be optimised. Transportation problems have several important characteristics that can be exploited to design specialised algorithms, such as the so-called \emph{network simplex} method. Although we will not discuss the network simplex method in this text, the simplex method (and its variant, the dual simplex method) will be at the centre of our developments later on. %Also, modern solvers have increasingly relegated transport simplex methods in their development, as dual simplex has consistently been shown to perform similarly in the context of transportation problems, despite being a far more general method. 
 
 The problem can be summarised as follows. We would like to plan the production and distribution of a certain product, taking into account that the transportation cost is known (e.g., proportional to the distance travelled), the factories (or source nodes) have a capacity limit, and the clients (or demand nodes) have known demands. Figure \ref{c1:fig1:transport_network} illustrates a small network with two factories, located in San Diego and Seattle, and three demand points, located in New York, Chicago, and Miami. Table \ref{c1:tab:transport_problem_data} presents the data related to the problem. 
 %
@@ -185,15 +185,15 @@ The problem can be summarised as follows. We would like to plan the production a
 	\caption{Problem data: unit transportation costs, demands and capacities} \label{c1:tab:transport_problem_data}
 \end{table}
 
-To formulate a linear programming model representing the transportation problem, let $i \in I = \{\text{Seattle}, \text{San Diego}\}$ be the index set representing factories. Similarly, let $j \in J = \{\text{New York}, \lb \text{Chicago}, \text{Miami}\}$.
+To formulate a linear programming model for the transportation problem, let $i \in I = \{\text{Seattle}, \text{San Diego}\}$ be the index set representing the factories. Similarly, let $j \in J = \{\text{New York}, \lb \text{Chicago}, \text{Miami}\}$ represent the clients.
 
-The decisions, in this case, are represented by $x_{ij}$, which represents the amount produced in factory $i$ and sent to client $j$. Such a distribution plan can then be assessed by its total transportation cost, which is given by
+The decisions, in this case, are represented by $x_{ij}$, the amount produced in factory $i$ and sent to client $j$. A distribution plan can then be assessed by its total transportation cost, which is given by
 %
 $$ 
 \mini z = 2.5x_{11} + 1.7x_{12} + 1.8x_{13} + 3.5x_{21} + 1.9x_{22} + 1.4x_{23}.
 $$
 %
-The total transportation cost can be more generally represented as
+The total transportation cost can be written more generally as
 %
 $$
 \mini z = \sum_{i \in I}\sum_{j \in J}c_{ij}x_{ij}
@@ -201,7 +201,7 @@ $$
 %
 where $c_{ij}$ is the unit transportation cost from $i$ to $j$.
 %
-The problem has two types of constraints that must be observed, relating to the supply capacity and demand requirements. These can be stated as the following linear constraints
+The problem has two types of constraints that must be observed, relating to supply capacity and demand requirements. These can be stated as the following linear constraints
 %
 \begin{align*}
 	& x_{11} + x_{12} + x_{13} \leq 350 \text{ (capacity limit in Seattle)}\\
@@ -218,9 +218,9 @@ These constraints can be expressed in the more compact form
 	& \sum_{i \in I} x_{ij} \geq D_j, ~\forall j \in J, \label{c1:eq:transportation_constraint_demand}
 \end{align}
 
-where $C_i$ is the production capacity of factory $i \in I$ and $D_j$ is the client demand $j \in J$. Notice that the terms on the left-hand side in \eqref{c1:eq:transportation_constraint_supply} account for the total production in each of the source nodes $i \in I$. Analogously, in constraint \eqref{c1:eq:transportation_constraint_demand}, the term on the left-hand side accounts for the total of the demand satisfied at the demand nodes $j \in J$. 
+where $C_i$ is the production capacity of factory $i \in I$ and $D_j$ is the demand of client $j \in J$. Notice that the terms on the left-hand side in \eqref{c1:eq:transportation_constraint_supply} account for the total production in each of the source nodes $i \in I$. Analogously, in constraint \eqref{c1:eq:transportation_constraint_demand}, the term on the left-hand side accounts for the total demand satisfied at the demand nodes $j \in J$. 
 
-Using an optimality argument, we can see that any solution for which, for any $j \in J$, $\sum_{i \in I} x_{ij} > D_j$ can be improved by making $\sum_{i \in I} x_{ij} = D_j$. This shows that this constraint under these conditions will always be satisfied as an equality constraint instead and could be replaced as such. 
+Using an optimality argument, we can see that any solution for which $\sum_{i \in I} x_{ij} > D_j$ for some $j \in J$ can be improved by making $\sum_{i \in I} x_{ij} = D_j$. This shows that, under these conditions, the constraint will always be satisfied as an equality and could be replaced as such.
 
 The complete transportation model for the example above can be stated as 
 %
@@ -233,7 +233,7 @@ The complete transportation model for the example above can be stated as
 \end{align*}
 %
 
-Or, more compactly, in the so-called \emph{algebraic (or symbolic) form}
+Alternatively, it can be written more compactly in the so-called \emph{algebraic (or symbolic) form}
 %
 \begin{align*}
 	\mini z = \ &\sum_{i \in I}\sum_{j \in J}c_{ij}x_{ij} \\
@@ -242,18 +242,18 @@ Or, more compactly, in the so-called \emph{algebraic (or symbolic) form}
 	&x_{ij} \geq 0, \forall i \in I, ~\forall j \in J.
 \end{align*}
 %
-One interesting aspect to notice regarding algebraic forms is that they allow to represent the main structure of the model while being independent of the instance being considered. For example, regardless of whether the instance would have 5 or 50 nodes, the algebraic formulation is the same, allowing for detaching the problem instance (in our case the 5 node network) from the model itself. Moreover, most computational tools for mathematical programming modelling (hereinafter referred to simply as modelling - such as \texttt{JuMP.jl}) empower the user to define the optimisation model using this algebraic representation.
+One interesting aspect of algebraic forms is that they allow us to represent the main structure of a model independently of the instance being considered. For example, whether the instance has 5 or 50 nodes, the algebraic formulation is the same, which detaches the problem instance (in our case, the 5-node network) from the model itself. Moreover, most computational tools for mathematical programming modelling (such as \texttt{JuMP.jl}; we will refer to this activity simply as modelling from here on) empower the user to define the optimisation model using this algebraic representation.
 
-Algebraic forms are the main form in which we will specify optimisation models. This abstraction is a peculiar aspect of mathematical programming and is perhaps one of its main features, the fact that one must \emph{formulate} models for each specific setting, which can be done in multiple ways and might have consequences for how well an algorithm performs computationally. This is a point we will discuss in more detail later on in this book.  
+Algebraic forms are the main way in which we will specify optimisation models. This abstraction is a distinctive aspect of mathematical programming and perhaps one of its main features: one must \emph{formulate} a model for each specific setting. This can be done in multiple ways, and the choice may have consequences for how well an algorithm performs computationally. We will discuss this point in more detail later in the book.
 
 
 \subsection{Production planning (lot-sizing)}
 
-Production planning problems, commonly referred to as lot-sizing problems in contexts related to industrial engineering, consider settings where a planning horizon is taken into consideration. Differently from the previous examples, lot-sizing problems allow for the consideration of a time flow aspect, in which production that takes place in the past can be ``shifted'' to a future point in time by means of inventories (i.e., stocks). Inventories are important because they allow for taking advantage of different prices at different time periods, circumventing production capacity limitations, or preparing against uncertainties in the future (e.g., uncertain demands).
+Production planning problems, commonly referred to as lot-sizing problems in industrial engineering, consider settings with a planning horizon. Unlike the previous examples, lot-sizing problems capture the flow of time: production that takes place now can be ``shifted'' to a future point in time by means of inventories (i.e., stocks). Inventories are important because they make it possible to take advantage of price differences between time periods, to circumvent production capacity limitations, or to prepare for future uncertainties (e.g., uncertain demands).
 
 The planning horizon is represented by a collection of chronologically ordered elements $t \in \braces{1,\dots, T}$ representing a set of uniformly-sized time periods (e.g., months or days). Then, let us define the decision variables $p_t$ as the amount produced in period $t$ and $k_t$ the amount stored in period $t$, which is available for use in periods $t' > t$. These decisions are governed by two costs: $P_t$, $\forall t \in T$, representing the production cost in each time period $t$ and the unit holding cost $H$, that is, how much it costs to hold one unit of product for one time period. 
 
-Our objective is to satisfy the demands $D_t$, $\forall t \in T$, at the minimum possible cost. Figure \ref{c1:fig:lot-sizing_diagram}	provides a schematic representation of the process to be modelled. Notice that each node represents a \emph{material balance} to be considered, that is, at any period $t$, the total produced plus the amount held in inventory from the previous period ($t-1$) must be the same as the amount used to satisfy the demand plus the amount held in inventory for the next period ($t+1$). 	
+Our objective is to satisfy the demands $D_t$, $\forall t \in T$, at the minimum possible cost. Figure \ref{c1:fig:lot-sizing_diagram} provides a schematic representation of the process to be modelled. Notice that each node represents a \emph{material balance}: in any period $t$, the amount produced plus the amount carried over in inventory from the previous period ($t-1$) must equal the amount used to satisfy demand plus the amount kept in inventory for the next period ($t+1$).
    
 \begin{figure}[h]
 	\begin{tikzpicture}[scale=1,
@@ -298,17 +298,17 @@ The production planning problem can be formulated as
 \end{align*}
 %
 
-A few points must be considered carefully when dealing with lot-sizing problems. First, one must carefully consider boundary condition, that is, what the model is deciding in time periods $t = T$ and what is the initial inventory (carried from $t=0$). While the former will be seen by the model as the ``end of the world'', leading to the realization that optimal inventory levels at period $|T|$ must be zero, the latter might considerably influence how much production is needed during the planning horizon $T$. These must be observed and handled accordingly. 
+A few points require care when dealing with lot-sizing problems. In particular, one must think about the boundary conditions, that is, what the model decides in the last period $t = T$ and what the initial inventory (carried over from $t=0$) is. The former will be seen by the model as the ``end of the world'', leading to the conclusion that the optimal inventory level in period $|T|$ must be zero, while the latter can considerably influence how much production is needed over the planning horizon $T$. Both must be observed and handled accordingly.
  
 
 
 \section{The geometry of LPs - graphical method} 
 
-Let us now focus our attention to the geometry of linear programming (LP) models. As will become evident later on, LP models have a very peculiar geometry that is exploited by one of the most widespread methods to solve them, the \emph{simplex method}. 
+Let us now focus our attention on the geometry of linear programming (LP) models. As will become evident later on, LP models have a very peculiar geometry, which is exploited by one of the most widespread methods for solving them, the \emph{simplex method}.
 
 \subsection{The graphical method}
 
-In order to create a geometric intuition, we will utilise a graphical representation of the resource allocation example (the paint factory problem). But first, recall the general LP formulation \eqref{c1:eq:LP}, where $A$ is an $m \times n$ matrix, and $b$, $c$, and $x$ have suitable dimensions. Let $a_i$ be one of the $m$ rows of $A$. Notice each constraint $a_i^\top x \leq b_i$ defines a closed half-space, with its boundary defined by a hyperplane $a_i^\top x= b_i$, $\forall i \in I = [m]$ (we will return to these definitions in chapter 2; for now, just bear with me if these technical terms are unfamiliar to you). By plotting all of these closed half-spaces, we can see that their intersection will form the \emph{feasible region} of the problem, that is, the (polyhedral) set of points that satisfy all constraints $Ax \le b$. Figure \ref{c1:fig:feasible_region_plot} provides a graphical representation of the feasible region of the paint factory problem. 
+To build some geometric intuition, we will use a graphical representation of our resource allocation example (the paint factory problem). But first, recall the general LP formulation \eqref{c1:eq:LP}, where $A$ is an $m \times n$ matrix, and $b$, $c$, and $x$ have suitable dimensions. Let $a_i$ be one of the $m$ rows of $A$. Notice that each constraint $a_i^\top x \leq b_i$ defines a closed half-space, whose boundary is the hyperplane $a_i^\top x= b_i$, $\forall i \in I = [m]$ (we will return to these definitions in chapter 2; for now, just bear with me if these technical terms are unfamiliar to you). If we plot all of these closed half-spaces, we see that their intersection forms the \emph{feasible region} of the problem, that is, the (polyhedral) set of points that satisfy all the constraints $Ax \le b$. Figure \ref{c1:fig:feasible_region_plot} shows the feasible region of the paint factory problem.
 
 \begin{figure}[H]
 	\begin{subfigure}{0.49\textwidth}
@@ -319,12 +319,12 @@ In order to create a geometric intuition, we will utilise a graphical representa
 		\includegraphics[scale=0.9]{chapters/chapter_1/figures/figure1-3b.pdf}
 		\caption{} \label{c1:fig:fig3b}		
 	\end{subfigure}
-	\caption{The feasible region of the paint factory problem (in Figure \ref{c1:fig:fig3b}), represented as the intersection of the four closed-half spaces formed by each of the constraints (as shown in Figure \ref{c1:fig:fig3a}). Notice how the feasible region is a polyhedral set in $\reals^2$, as there are two decision variables ($x_1$ and $x_2$)} \label{c1:fig:feasible_region_plot}	
+	\caption{The feasible region of the paint factory problem (in Figure \ref{c1:fig:fig3b}), represented as the intersection of the four closed half-spaces formed by each of the constraints (as shown in Figure \ref{c1:fig:fig3a}). Notice how the feasible region is a polyhedral set in $\reals^2$, as there are two decision variables ($x_1$ and $x_2$)} \label{c1:fig:feasible_region_plot}	
 \end{figure}
 
-We can use this visual representation to find the optimal solution for the problem, that is, the point $(x_1,x_2)$ within the feasible set such that the objective function value is maximal (recall that the paint factory problem is a maximisation problem). For that, we must consider how the objective function $z = c^\top x$ can be represented in the $(x_1, x_2)$-plane. Notice that the objective function forms a hyperplane in $(x_1, x_2, z) \subset \reals^3$, of which we can plot level curves (i.e., projections) onto the $(x_1, x_2)$-plane. Figure \ref{c1:fig:level_curves_a} shows the plotting of three level curves, for $z= 5, 10$, and $15$. 
+We can use this picture to find the optimal solution of the problem, that is, the point $(x_1,x_2)$ in the feasible set at which the objective function value is largest (recall that the paint factory problem is a maximisation problem). For that, we must consider how the objective function $z = c^\top x$ can be represented in the $(x_1, x_2)$-plane. Notice that the objective function forms a hyperplane in $(x_1, x_2, z) \subset \reals^3$, whose level curves (i.e., projections) we can plot on the $(x_1, x_2)$-plane. Figure \ref{c1:fig:level_curves_a} shows three such level curves, for $z= 5, 10$, and $15$.
 
-This observation provides us with a simple graphical method to find the optimal solution to linear problems. One must simply \emph{sweep} the feasible region in the direction of the gradient $\nabla z=[\frac{\partial z}{\partial x_1},\frac{\partial z}{\partial x_2}]^\top=[5,4]^\top$ (or in its opposite direction, if minimising) until one last point (or edge) of contact remains, meaning that the whole of the feasible region is behind that furthermost level curve. Figure \ref{c1:fig:level_curves_b} illustrates the process of finding the optimal solution for the paint factory problem.
+This observation gives us a simple graphical method for finding the optimal solution of a linear problem. One must simply \emph{sweep} the feasible region in the direction of the gradient $\nabla z=[\frac{\partial z}{\partial x_1},\frac{\partial z}{\partial x_2}]^\top=[5,4]^\top$ (or in the opposite direction, if minimising) until one last point (or edge) of contact remains, meaning that the whole feasible region lies behind that furthermost level curve. Figure \ref{c1:fig:level_curves_b} illustrates this process for the paint factory problem.
 
 \begin{figure}[H]
 	\begin{subfigure}{0.49\textwidth}
@@ -338,18 +338,18 @@ This observation provides us with a simple graphical method to find the optimal 
 	\caption{Graphical representation of some of the level curves of the objective function $z = 5x_1 + 4x_2$. Notice that the constant gradient vector $\nabla z = (5,4)^\top$ points to the direction in which the level curves increase in value. The optimal point is represented by $x^*=(3, 1.5)^\top$ with the furthermost level curve being that associated with the value $z^* = 21$}	
 \end{figure}
 
-The graphical method is important because it allows us to notice several key features that will be used later on when we analyse a method that can search for optimal solutions for LP problems. The first is related to the notion of active or inactive constraints. We say that a constraint is \emph{active} at a given point $x$ if the constraint is satisfied as equality at the point $x$. For example, the constraints $6x_1 + 4x_2 \leq 24$ and $x_1 + 2x_2 \leq 6$ are active at the optimum $x^* = (3, 1.5)$, since $6(3) + 4(1.5) = 24$ and $3 + 2(1.5) = 6$. An active constraint indicates that the resource (or requirement) represented by that constraint is being fully depleted (or minimally satisfied). 
+The graphical method is important because it reveals several key features that we will use later, when we analyse a method that can search for optimal solutions of LP problems. The first is the notion of active and inactive constraints. We say that a constraint is \emph{active} at a given point $x$ if it is satisfied as an equality at that point. For example, the constraints $6x_1 + 4x_2 \leq 24$ and $x_1 + 2x_2 \leq 6$ are active at the optimum $x^* = (3, 1.5)$, since $6(3) + 4(1.5) = 24$ and $3 + 2(1.5) = 6$. An active constraint indicates that the resource (or requirement) it represents is being fully depleted (or only just satisfied).
 
-Analogously, \emph{inactive constraints} are constraints that are satisfied as strict inequalities at the optimum. For example, the constraint $-x_1 + x_2 \leq 1$ is inactive at the optimum, as $-(3) + 1.5 < 1$. In this case, an inactive constraint represents a resource (or requirement) that is not fully depleted (or is over-satisfied).
+Analogously, \emph{inactive constraints} are constraints that are satisfied as strict inequalities at the optimum. For example, the constraint $-x_1 + x_2 \leq 1$ is inactive at the optimum, as $-(3) + 1.5 < 1$. Here, an inactive constraint represents a resource (or requirement) that is not fully depleted (or is over-satisfied).
 
 
 \subsection{Geometrical properties of LPs}
 
-One striking feature concerning the geometry of LPs that becomes evident when we analyse the graphical method is that the number of candidate solutions is not infinite, but instead, only \emph{a finite set} of points are potential candidates for optimal solution. This is because the process of sweeping in the direction of the gradient of the (linear) objective function will, in general, lead to a unique solution that must lie on a vertex of the polyhedral feasible set. The only exceptions are either when the gradient $\nabla z$ happens to be perpendicular to a facet of the polyhedral set (and in the direction of the sweeping) or in case the sweeping direction is not bounded by some of the facets of the polyhedral set. These exceptional cases will be discussed in more detail later on, but, as we will see, the observation still holds.
+One striking feature of the geometry of LPs, which becomes evident when we analyse the graphical method, is that we do not need to consider infinitely many candidate solutions: only \emph{a finite set} of points are potential optima. This is because sweeping in the direction of the gradient of the (linear) objective function will, in general, lead to a unique solution that must lie on a vertex of the polyhedral feasible set. The only exceptions occur when the gradient $\nabla z$ happens to be perpendicular to a facet of the polyhedral set (and points in the direction of the sweep), or when the facets of the polyhedral set do not bound the sweeping direction. These exceptional cases will be discussed in more detail later on but, as we will see, the observation still holds.
 
-In the graphical example (i.e., in $\reals^2$), notice how making $n = 2$ constraints active out of $m = 4$ constraints \emph{forms a vertex}. However, not all vertices are feasible. This allows us to devise a mechanism to describe vertices by activating $n$ of the $m$ constraints at a time, in which we could exhaustively test and select the best (i.e., that with the largest objective function value). The issue, however, is that the number of candidates increases \emph{exponentially} with the number of constraints and variables of the problem, which indicates this would quickly become computationally infeasible. As we will see, it turns out that this search idea can be made surprisingly efficient and is, in fact, the underlying framework of the \emph{simplex method}. However, there are indeed artificially engineered worst-case settings where the method does need to consider every single vertex.
+In the graphical example (i.e., in $\reals^2$), notice how making $n = 2$ of the $m = 4$ constraints active \emph{forms a vertex}. Not all such vertices are feasible, however. This suggests a way of describing vertices, namely by activating $n$ of the $m$ constraints at a time, so that we could test them exhaustively and select the best one (i.e., the one with the largest objective function value). The trouble is that the number of candidates increases \emph{exponentially} with the number of constraints and variables of the problem, so this would quickly become computationally infeasible. Remarkably, this search idea can nevertheless be made surprisingly efficient and is, in fact, the underlying framework of the \emph{simplex method}. There are, however, artificially engineered worst-case settings in which the method does need to consider every single vertex.
 
-The simplex method exploits the above idea to \emph{heuristically} search for solutions by selecting $n$ constraints to be active from the $m$ constraints available. Starting from an initial selection of constraints to be active, it selects one inactive constraint to activate and one to deactivate in a way that improvement in the objective function can be observed while feasibility is maintained. This process repeats until no improvement can be observed. In such a case, the \emph{geometry} of the problem guarantees \emph{(global) optimality}. In the following chapters, we will concentrate on defining algebraic objects that we will use to develop the simplex method.
+The simplex method exploits the idea above to search for solutions \emph{heuristically}, selecting $n$ of the $m$ available constraints to be active. Starting from an initial selection, it picks one inactive constraint to activate and one active constraint to deactivate in such a way that the objective function improves while feasibility is maintained. This process repeats until no further improvement is possible. At that point, the \emph{geometry} of the problem guarantees \emph{(global) optimality}. In the following chapters, we will concentrate on defining the algebraic objects that we will use to develop the simplex method.
 
 
 \vfill

@@ -1,6 +1,6 @@
 \section{Linear programming duals}
 
-In this chapter, we will discuss the notion of duality in the context of linear programming problems. Duality can be understood as a toolbox of results that makes available a collection of techniques and features that can be exploited to both further understand characteristics of the optimal solution and to devise specialised methods for solving linear programming problems.
+In this chapter, we will discuss the notion of duality in the context of linear programming. Duality can be understood as a toolbox of results, offering a collection of techniques and features that can be exploited both to better understand the characteristics of an optimal solution and to devise specialised methods for solving linear programming problems.
 
 
 \subsection{Motivation}
@@ -16,15 +16,15 @@ Let us return to the paint factory example. Recall its formulation, given by
     &x_1, x_2 \geq 0. \label{p1l5:eq:ex1-6}
 \end{align}
 %
-To motivate our developments, suppose we do not have an LP solver at our disposal but have found (perhaps by trial and error) a feasible solution $(3, 1)$ with an objective value of $19$ and want to know how good of a solution this is. If we know nothing else about the problem, $19$ might be a very bad solution compared to the optimal solution. On the other hand, if we can somehow determine an upper bound for the solution, showing that this problem simply cannot have a solution with an objective value better than, say, $25$, we might consider the solution to be ``good enough'' even if we cannot show that it is optimal.
+To motivate our developments, suppose we do not have an LP solver at our disposal, but we have found (perhaps by trial and error) a feasible solution $(3, 1)$ with an objective value of $19$. How good is this solution? If we know nothing else about the problem, $19$ might be very poor compared with the optimal value. On the other hand, if we can somehow determine an upper bound, showing that this problem simply cannot have a solution with an objective value better than, say, $25$, we might consider our solution ``good enough'' even if we cannot show that it is optimal.
 
-Notice that analysing the objective function \eqref{p1l5:eq:ex1-1} and the first resource constraint together \eqref{p1l5:eq:ex1-2} imply
+Notice that analysing the objective function \eqref{p1l5:eq:ex1-1} together with the first resource constraint \eqref{p1l5:eq:ex1-2} implies that
 %
 $$
 z = 5x_1 + 4x_2 \leq 6x_1 + 4x_2 \leq 24.
 $$
 %
-The first inequality comes from the fact that the coefficients of the nonnegative decision variables $x$ are greater or equal on the left-hand side. The first constraint \eqref{p1l5:eq:ex1-2} thus tells us that the optimal solution value cannot be more than $24$, because of the availability of resources. This upper bound might be higher than the optimal value, but it allows us to conclude that our solution with a value of $19$ cannot be improved by more than $26\%$, even if this theoretical upper bound could be reached. The second constraint \eqref{p1l5:eq:ex1-3} does not fulfil the requirement of coefficients being at least equal to those in the objective function, but multiplying the constraint by $5$ on both sides achieves just that. This gives us
+The first inequality comes from the fact that the coefficients of the nonnegative decision variables $x$ in the constraint are greater than or equal to those in the objective function. The first constraint \eqref{p1l5:eq:ex1-2} thus tells us that the optimal solution value cannot be more than $24$, because of the availability of resources. This upper bound might be higher than the optimal value, but it allows us to conclude that our solution with a value of $19$ cannot be improved by more than $26\%$, even if this theoretical upper bound could be reached. The second constraint \eqref{p1l5:eq:ex1-3} does not fulfil the requirement of coefficients being at least equal to those in the objective function, but multiplying the constraint by $5$ on both sides achieves just that. This gives us
 %
 $$
 z = 5x_1 + 4x_2 \leq 5x_1 + 10x_2 \leq 30,
@@ -32,7 +32,7 @@ $$
 %
 which is a worse bound than $24$.
 
-Finally, we notice that two constraints can be combined to obtain a new constraint. Multiplying the first constraint by $0.75$ and the second by $0.5$, we can add the results together to obtain:
+Finally, we notice that two constraints can be combined to obtain a new one. Multiplying the first constraint by $0.75$ and the second by $0.5$, we can add the results together to obtain:
 $$
 (0.75 \times 6 + 0.5 \times 1)x_1 + (0.75 \times 4 + 0.5 \times 2)x_2 \leq 0.75 \times 24 + 0.5 \times 6,
 $$
@@ -40,9 +40,9 @@ or
 $$
 5x_1 + 4x_2 \leq 21.
 $$
-Turns out, this upper bound $21$ is also the optimal solution, though we cannot know it from this analysis only.
+It turns out that this upper bound of $21$ is also the optimal value, although we cannot know that from this analysis alone.
 
-Let us formalise these ideas. What we want to obtain is a constraint giving us an upper bound for the original problem, hereinafter referred to as the primal problem $P$. This constraint is obtained as a weighted combination of the primal constraints. Denote the weights as $p_i$ for each constraint $i \in [m]$. In the case of a primal problem of the form
+Let us formalise these ideas. What we want to obtain is a constraint that gives us an upper bound for the original problem, hereinafter referred to as the primal problem $P$. This constraint is obtained as a weighted combination of the primal constraints. Denote the weights as $p_i$ for each constraint $i \in [m]$. In the case of a primal problem of the form
 %
 \begin{align*}
 	(P) : \mini \ & c^\top x \\
@@ -68,7 +68,7 @@ $$
 A^\top p \geq c.
 $$
 %
-Note that in order for us to be able to combine the constraints into one, the weights $p$ must be nonnegative, as negative weights would flip the inequalities in the corresponding primal constraints. Finally, we want the upper bound to be as tight as possible, so we minimise the right-hand side $b^\top p$ of this combined constraint, resulting in the dual problem:
+Note that, for us to be able to combine the constraints into one, the weights $p$ must be nonnegative, as negative weights would flip the inequalities in the corresponding primal constraints. Finally, we want the upper bound to be as tight as possible, so we minimise the right-hand side $b^\top p$ of this combined constraint, resulting in the dual problem:
 %
 \begin{align*}
 	(D) : \mini \ & b^\top p \\
@@ -77,7 +77,7 @@ Note that in order for us to be able to combine the constraints into one, the we
 \end{align*}
 
 
-Next, we formally devise the technical framework behind these ``bounding'' problems and derive the results regarding the equivalence between problems $P$ and $D$.
+Next, we formally develop the technical framework behind these ``bounding'' problems and derive results on the equivalence between problems $P$ and $D$.
 
 
 \subsection{Formulating duals}
@@ -96,9 +96,9 @@ which we will refer to as the \emph{primal} problem. In mathematical programming
 	g(p) = \mini_{x \geq 0} \braces{c^\top x + p^\top (b - Ax)},
 \end{equation*}
 %
-which has the benefit of not having equality constraints explicitly represented, but only implicit by means of a penalty term. This term is used to penalise the infeasibility of the constraints in the attempt to steer the solution of the relaxed problem towards the solution to $P$. Recalling that our main objective is to solve $P$, we are interested in the values (or prices, as they are often called) for $p \in \reals^m$ that make $P$ and $g(p)$ equivalent.
+which has the benefit of not having equality constraints explicitly represented, but only implicitly, by means of a penalty term. This term penalises constraint violations in an attempt to steer the solution of the relaxed problem towards the solution of $P$. Recalling that our main objective is to solve $P$, we are interested in the values (or prices, as they are often called) for $p \in \reals^m$ that make $P$ and $g(p)$ equivalent.
 
-Let $\overline{x}$ be the optimal solution to $P$. Notice that, for any $p \in \reals^m$, we have that
+Let $\overline{x}$ be the optimal solution of $P$. Notice that, for any $p \in \reals^m$, we have that
 %
 \begin{equation*}
 	g(p) = \mini_{x \geq 0} \braces{c^\top x + p^\top (b - Ax)} \leq c^\top \overline{x} +  p^\top (b - A\overline{x}) = c^\top \overline{x},   
@@ -112,15 +112,15 @@ We can use an optimisation-based approach to try to find an optimal lower bound,
 	(D) : \maxi_p g(p).
 \end{equation*}
 %
-Notice that $D$ is an unconstrained problem to which a solution proves the \emph{tightest} lower bound on $P$ (say, at $\overline{p}$). Also, notice how the function $g(p) : \reals^m \to \reals$ has embedded on its evaluation the solution of a linear programming problem with $x \in \reals^n$ as decision variables for a fixed $p$, which is the argument given to the function $g$. %This is a new concept at this point that often is a source of confusion. 
+Notice that $D$ is an unconstrained problem whose solution provides the \emph{tightest} lower bound on $P$ (say, at $\overline{p}$). Also, notice how the function $g(p) : \reals^m \to \reals$ has embedded in its evaluation the solution of a linear programming problem with $x \in \reals^n$ as decision variables for a fixed $p$, which is the argument given to the function $g$. %This is a new concept at this point that often is a source of confusion. 
 
-We will proceed in this chapter developing the analytical framework that allows us to pose the key result in duality theory, which states that 
+In the rest of this chapter, we will develop the analytical framework that allows us to state the key result of duality theory, namely that
 %
 \begin{equation*}
 	g(\overline{p}) = c^\top \overline{x}.	
 \end{equation*}
 %
-That is, we will next develop the results that guarantee the equivalence between primal and dual representations. This will be useful for interpreting properties associated with the optimal primal solution $\overline{x}$ from the associated optimal prices $\overline{p}$. Furthermore, we will see in later chapters that linear programming duality can be used as a framework for replacing constraints with equivalent representations, which is a useful procedure in many settings, including developing alternative solution strategies also based on linear programming. 
+That is, we will next develop the results that guarantee the equivalence between primal and dual representations. This will be useful for interpreting properties associated with the optimal primal solution $\overline{x}$ from the associated optimal prices $\overline{p}$. Furthermore, we will see in later chapters that linear programming duality can be used as a framework for replacing constraints with equivalent representations, which is a useful procedure in many settings, including the development of alternative solution strategies that are also based on linear programming. 
 
 
 \subsection{General form of duals}
@@ -146,7 +146,7 @@ With that in mind, we can equivalently reformulate $D$ as
 	\st 	  & p^\top A \leq c^\top.
 \end{align*}	
 %
-Notice that $D$ is a linear programming problem with $m$ variables (one per constraint of the primal problem $P$) and $n$ constraints (one per variable of $P$). As you might suspect, if you were to repeat the analysis, looking at $D$ as the ``primal'' problem, you would end with a dual that is exactly $P$. For this to become more apparent, let us first define more generally the rules that dictate what kind of dual formulations are obtained for different types of primal problems in terms of their original (i.e., not in standard) form. 
+Notice that $D$ is a linear programming problem with $m$ variables (one per constraint of the primal problem $P$) and $n$ constraints (one per variable of $P$). As you might suspect, if you were to repeat the analysis, looking at $D$ as the ``primal'' problem, you would end up with a dual that is exactly $P$. For this to become more apparent, let us first define more generally the rules that dictate which kind of dual formulation is obtained for different types of primal problems in their original (i.e., not standard) form. 
 
 In the more general case, let $P$ be defined as
 %
@@ -169,14 +169,14 @@ Let us focus on the constraints in the reformulated version of $P$, which can be
 	[A \mid -I] \begin{bmatrix} x \\ s \end{bmatrix} = b. 
 \end{equation*}
 %
-We will apply the same procedure as before, being our constraint matrix $[A \mid -I]$ in place of $A$ and $[x \mid s]^\top$ our vector of variables, in place of $x$. Using analogous arguments, we now require that $c^\top - p^\top A = 0$, so $g(p)$ is finite. Notice that this is a slight deviation from before, but in this case, we have that $x \in \reals^n$, so $c^\top - p^\top A = 0$ is the only condition that allows the inner problem in $g(p)$ to have a finite solution. Then, we obtain the following conditions to be imposed to our dual linear programming formulation
+We will apply the same procedure as before, with the constraint matrix $[A \mid -I]$ in place of $A$ and the vector of variables $[x \mid s]^\top$ in place of $x$. Using analogous arguments, we now require that $c^\top - p^\top A = 0$ for $g(p)$ to be finite. Notice that this is a slight deviation from before: in this case we have $x \in \reals^n$, so $c^\top - p^\top A = 0$ is the only condition under which the inner problem in $g(p)$ has a finite solution. Then, we obtain the following conditions to be imposed on our dual linear programming formulation
 %
 \begin{align*}
 	&p^\top [A \mid -I] \leq [c^\top \mid 0^\top]  \\
 	&c^\top - p^\top A = 0, 
 \end{align*}
 %
-Combining them all and redoing the previous steps for obtaining a dual formulation, we arrive at 
+Combining them and repeating the previous steps to obtain a dual formulation, we arrive at 
 %
 \begin{align*}
 	(D) : \maxi \ & p^\top b  \hspace{1.5cm}\\ 
@@ -184,9 +184,9 @@ Combining them all and redoing the previous steps for obtaining a dual formulati
 	& p \geq 0.
 \end{align*}
 
-Notice how the change in the type of constraints in the primal problem $P$ lead to additional nonnegative constraints in the dual variables $p$. Similarly, the absence of explicit nonnegativity constraints in the primal variables $x$ lead to equality constraints in the dual problem $D$, as opposed to inequalities. 
+Notice how the change in the type of constraints in the primal problem $P$ leads to additional nonnegativity constraints on the dual variables $p$. Similarly, the absence of explicit nonnegativity constraints in the primal variables $x$ leads to equality constraints in the dual problem $D$, as opposed to inequalities. 
 
-Table \ref{p1c5:tab:primal-dual_conversion} provides a summary which allows one to identify the resulting formulation of the dual problem based on the primal formulation, in particular regarding its type (minimisation or maximisation), constraint types and variable domains.
+Table \ref{p1c5:tab:primal-dual_conversion} provides a summary that allows one to identify the resulting formulation of the dual problem based on the primal formulation, in particular regarding its type (minimisation or maximisation), constraint types and variable domains.
 
 \begin{table}[h]
 	\begin{tabular}{|c|c|} \hline
@@ -208,9 +208,9 @@ Table \ref{p1c5:tab:primal-dual_conversion} provides a summary which allows one 
 	\caption{Primal-dual conversion table} \label{p1c5:tab:primal-dual_conversion}
 \end{table}
 
-For converting a minimisation primal problem into a (maximisation) dual, one must read the table from left to right. That is, the independent terms ($b$) become the objective function coefficients, greater or equal constraints become nonnegative variables, and so forth. However, if the primal problem is a maximisation problem, the table must be read from right to left. For example, in this case, less-or-equal-than constraints would become nonnegative variables instead, and so forth. It takes a little practice to familiarise yourself with this table, but it is a really useful resource to obtain dual formulations from primal problems.
+For converting a minimisation primal problem into a (maximisation) dual, one must read the table from left to right. That is, the independent terms ($b$) become the objective function coefficients, greater-than-or-equal-to constraints become nonnegative variables, and so forth. However, if the primal problem is a maximisation problem, the table must be read from right to left. For example, in this case, less-than-or-equal-to constraints would become nonnegative variables instead, and so forth. It takes a little practice to familiarise yourself with this table, but it is a really useful resource for obtaining dual formulations from primal problems.
 
-One remark to be made at this point is that, as is hopefully clearer now, the conversion of primal problems into duals is symmetric, meaning that reapplying the rules in Table \ref{p1c5:tab:primal-dual_conversion} would take you from the obtained dual back to the original primal. This is a property of linear programming problems called being \emph{self dual}. Another remark is that equivalent reformulations made in the primal lead to equivalent duals. Specifically, transformations that replace variables $x \in \reals$ with $x^+ - x^-$, where $x^+, x^- \geq 0$, introduce nonnegative slack variables, or remove redundant constraints all lead to equivalent duals. 
+One remark worth making at this point is that, as is hopefully clear by now, the conversion of primal problems into duals is symmetric, meaning that reapplying the rules in Table \ref{p1c5:tab:primal-dual_conversion} would take you from the obtained dual back to the original primal. This property of linear programming problems is known as being \emph{self dual}. Another remark is that equivalent reformulations made in the primal lead to equivalent duals. Specifically, transformations that replace variables $x \in \reals$ with $x^+ - x^-$, where $x^+, x^- \geq 0$, introduce nonnegative slack variables, or remove redundant constraints all lead to equivalent duals. 
 
 For example, recall that the dual formulation for the primal problem 
 %
@@ -235,7 +235,7 @@ Now suppose we equivalently reformulate the primal problem to become
 	&x \in \reals^n, s \geq 0.
 \end{align*}
 %
-Then, using Table \ref{p1c5:tab:primal-dual_conversion}, we would obtain the following dual formulation, which is equivalent to $D$
+Then, using Table \ref{p1c5:tab:primal-dual_conversion}, we would obtain the following dual formulation, which is equivalent to $D$:
 \begin{align*}
 	(D') : \maxi \ & p^\top b \\
 	\st &p \in \reals^m \\
@@ -265,7 +265,7 @@ which is also equivalent to $D$.
 
 \section{Duality theory}
 
-We will now develop the technical results associated with duality that will be the kingpin for its use as a framework for devising solution methods and interpreting optimal solution properties. 
+We will now develop the technical results associated with duality that are the kingpin of its use as a framework for devising solution methods and interpreting the properties of optimal solutions. 
 
 \subsection{Weak duality}
 
@@ -291,7 +291,7 @@ Weak duality is the property associated with the bounding nature of dual feasibl
 %
 \end{proof}
 
-Let us also pose some results that are direct consequences of Theorem \ref{p1c5:thm:weak_duality}, which are summarised in Corollary \ref{p1c5:cor:weak_duality}.
+Let us also state some results that are direct consequences of Theorem \ref{p1c5:thm:weak_duality}, which are summarised in Corollary \ref{p1c5:cor:weak_duality}.
 
 \begin{corollary}[Consequences of weak duality]\label{p1c5:cor:weak_duality}
 	The following are immediate consequences of Theorem \ref{p1c5:thm:weak_duality}:
@@ -303,9 +303,9 @@ Let us also pose some results that are direct consequences of Theorem \ref{p1c5:
 \end{corollary}
 
 \begin{proof} 
-	By contradiction, suppose that $P$ has optimal value $-\infty$ and that $D$ has a feasible solution $p$. By weak duality, $p^\top b \leq c^\top x = -\infty$, i.e., a contradiction. Part (2) follows a symmetric argument.
+	By contradiction, suppose that $P$ has optimal value $-\infty$ and that $D$ has a feasible solution $p$. By weak duality, $p^\top b \leq c^\top x = -\infty$, i.e., a contradiction. Part (2) follows from a symmetric argument.
 	
-	Part (3): let $\overline{x}$ be an alternative feasible solution to $P$. From weak duality, we have $c^\top \overline{x} \geq p^\top b = c^\top x$, which proves the optimality of $x$. The optimality of $p$ follows a symmetric argument.
+	Part (3): let $\overline{x}$ be an alternative feasible solution to $P$. From weak duality, we have $c^\top \overline{x} \geq p^\top b = c^\top x$, which proves the optimality of $x$. The optimality of $p$ follows from a symmetric argument.
 \end{proof}
 
 Notice that Theorem \ref{p1c5:thm:weak_duality} provides us with a bounding technique for any linear programming problem. That is, for a given pair of primal and dual feasible solutions, $\overline{x}$ and $\overline{p}$, respectively, we have that 
@@ -316,19 +316,19 @@ Notice that Theorem \ref{p1c5:thm:weak_duality} provides us with a bounding tech
 %
 where $c^\top x^*$ is the optimal objective function value.
 
-Corollary \ref{p1c5:cor:weak_duality} also provides an alternative way of identifying infeasibility by means of linear programming duals. One can always use the unboundedness of a given element of a primal-dual pair to state the infeasibility of the other element in the pair. That is, an unbounded dual (primal) implies an infeasible primal (dual). However, the reverse statement is not as conclusive. Specifically, an infeasible primal (dual) does not necessarily imply that the dual (primal) is unbounded, but does imply it to be \emph{either} infeasible or unbounded.   
+Corollary \ref{p1c5:cor:weak_duality} also provides an alternative way of identifying infeasibility by means of linear programming duals. One can always use the unboundedness of a given element of a primal-dual pair to state the infeasibility of the other element in the pair. That is, an unbounded dual (primal) implies an infeasible primal (dual). However, the reverse statement is not as conclusive. Specifically, an infeasible primal (dual) does not necessarily imply that the dual (primal) is unbounded, but does imply that it is \emph{either} infeasible or unbounded.   
 
 
 \subsection{Strong duality}
 
-This bounding property can also be used as a certificate of optimality, in case they match in value. This is precisely the notion of \emph{strong duality}, a property that is inherent to linear programming problems. This is stated in Theorem \ref{p1c5:thm:strong_duality}.
+This bounding property can also be used as a certificate of optimality, in case the two values match. This is precisely the notion of \emph{strong duality}, a property that is inherent to linear programming problems. This is stated in Theorem \ref{p1c5:thm:strong_duality}.
 
 \begin{theorem}[Strong duality]\label{p1c5:thm:strong_duality}
 	If $(P) : \mini\braces{c^\top x : Ax = b, x \geq 0}$ has an optimal solution, so does its dual $(D) : \maxi\braces{p^\top b : p^\top A \leq c^\top}$ and their respective optimal values are equal.
 \end{theorem}
 
 \begin{proof}
-	Assume $P$ is solved to optimality, with optimal solution $x$ and basis $B$. Let $x_B = B^{-1}b$. At the optimal, the reduced costs are $c^\top - c_B^\top B^{-1}A \geq 0$. Let $p^\top = c_B^\top B^{-1}$. We then have $p^\top A \leq c^\top$, which shows that $p$ is feasible to $D$. Moreover,
+	Assume $P$ is solved to optimality, with optimal solution $x$ and basis $B$. Let $x_B = B^{-1}b$. At the optimum, the reduced costs are $c^\top - c_B^\top B^{-1}A \geq 0$. Let $p^\top = c_B^\top B^{-1}$. We then have $p^\top A \leq c^\top$, which shows that $p$ is feasible to $D$. Moreover,
 %
 	\begin{equation} \label{p1c5:eq:primal-dual}
 		p^\top b = c_B^\top B^{-1}b = c_B^\top x_B = c^\top x,			
@@ -337,23 +337,23 @@ This bounding property can also be used as a certificate of optimality, in case 
 which, in turn, implies the optimality of $p$ (cf. Corollary \ref{p1c5:cor:weak_duality} (3)). \qedhere
 \end{proof}
 
-The proof of Theorem \ref{p1c5:thm:strong_duality} reveals something remarkable relating the simplex method and the dual variables $p$. As can be seen in \eqref{p1c5:eq:primal-dual}, for any primal feasible solution $x$, an associated dual (not necessarily feasible) solution $p$ can be immediately recovered. If the associated dual solution is also feasible, then Theorem \ref{p1c5:thm:strong_duality} guarantees that optimality ensues.
+The proof of Theorem \ref{p1c5:thm:strong_duality} reveals something remarkable about the relationship between the simplex method and the dual variables $p$. As can be seen in \eqref{p1c5:eq:primal-dual}, for any primal feasible solution $x$, an associated dual (not necessarily feasible) solution $p$ can be immediately recovered. If the associated dual solution is also feasible, then Theorem \ref{p1c5:thm:strong_duality} guarantees that we have reached optimality.
 
-This means that we can interchangeably solve either a primal or a dual form of a given problem, considering aspects related to convenience and computational ease. This is particularly useful in the context of the simplex method since the prices $p$ are readily available as the algorithm progresses. In the next section, we will discuss several practical uses of this relationship in more detail. For now, let us halt this discussion for a moment and consider a geometrical interpretation of duality in the context of linear programming.
+This means that we can interchangeably solve either a primal or a dual form of a given problem, considering aspects related to convenience and computational ease. This is particularly useful in the context of the simplex method since the prices $p$ are readily available as the algorithm progresses. In the next section, we will discuss several practical uses of this relationship in more detail. For now, let us pause this discussion for a moment and consider a geometrical interpretation of duality in the context of linear programming.
 
 
 \section{Geometric interpretation of duality}
 
-Linear programming duality has an interesting geometric interpretation that stems from the much more general framework of Lagrangian duality (of which linear programming duality is a special case) and its connection to optimality conditions. For now, let us focus on how linear programming duality can be interpreted in the context of ``balancing forces''. 
+Linear programming duality has an interesting geometric interpretation that stems from the much more general framework of Lagrangian duality (of which linear programming duality is a special case) and its connection to optimality conditions. Here, let us focus on how linear programming duality can be interpreted in the context of ``balancing forces''. 
 
-First, let $\overline{x}$ be the optimal solution of primal problem $P$ in the form
+First, let $\overline{x}$ be the optimal solution of the primal problem $P$ in the form
 %
 \begin{align*}
 	(P) : \mini \ & c^\top x \\
 	\st & a_i^\top x \geq b_i, \ \forall i \in I.
 \end{align*}
 %
-Imagine that there is a particle within the polyhedral set representing the feasible region of $P$ and that this particle is subjected to a force represented by the vector $-c$. Notice that this is equivalent to minimising the function $z = c^\top x$ within the polyhedral set $\braces{a_i^\top x \geq b_i}_{i\in I}$ representing the feasible set of $P$. Assuming that the feasible set of $P$ is bounded in the direction $-c$, this particle will eventually come to a halt after hitting the ``walls'' of the feasible set, at a point where the pulling force $-c$ and the reaction of these walls reach an equilibrium. We can think of $\overline{x}$ as this stopping point. This is illustrated in Figure \ref{p1c5:fig:duality_geometry}.
+Imagine that there is a particle inside the polyhedral set representing the feasible region of $P$ and that this particle is subjected to a force represented by the vector $-c$. Notice that this is equivalent to minimising the function $z = c^\top x$ within the polyhedral set $\braces{a_i^\top x \geq b_i}_{i\in I}$ representing the feasible set of $P$. Assuming that the feasible set of $P$ is bounded in the direction $-c$, the particle will eventually come to a halt after hitting the ``walls'' of the feasible set, at a point where the pulling force $-c$ and the reaction of these walls reach an equilibrium. We can think of $\overline{x}$ as this stopping point. This is illustrated in Figure \ref{p1c5:fig:duality_geometry}.
 
 \begin{figure}[h]
 	\begin{tikzpicture}
@@ -381,12 +381,12 @@ which is precisely the dual feasibility condition (i.e., constraint) associated 
 	D : \maxi \braces{p^\top b : p^\top A = c, p \geq 0}.	
 \end{equation*}
 %
-And, dual feasibility, as we seen before, implies the optimality of $\overline{x}$. 
+And dual feasibility, as we have seen before, implies the optimality of $\overline{x}$. 
 
 
 \subsection{Complementary slackness}
 
-One point that must be noticed is that, for the constraints that are not active at the optimal point $\overline{x}$ (i.e., the walls that are not exerting resistance to the particle at the equilibrium point), the multipliers $p$ must be set to zero. That is, we have that
+One point that should be noticed is that, for the constraints that are not active at the optimal point $\overline{x}$ (i.e., the walls that are not exerting resistance to the particle at the equilibrium point), the multipliers $p$ must be set to zero. That is, we have that
 %
 \begin{equation*}
 	p^\top b  = \sum_{i \in I} p_ib_i = \sum_{i \in I} p_i(a_i^\top\overline{x}) = c^\top \overline{x},	
@@ -422,15 +422,15 @@ which again implies the optimality of $p$ (cf. Corollary \ref{p1c5:cor:weak_dual
 	In turn, if these hold, then $x$ and $p$ are optimal (cf. Corollary \ref{p1c5:cor:weak_duality} (3)). 
 \end{proof}
 
-Theorem \ref{p1c2:thm:complemetarity_slackness} exposes an important feature related to optimal solutions. Notice that $a_i^\top x - b_i$ represents the slack value of constraint $i \in I$. Thus, under the assumption of nondegeneracy, $p_i(a_i^\top x - b_i) = 0, \forall i \in I$, implies that for each constraint $i \in I$, either the dual variable $p_i$ associated with constraint is zero, or the associated slack value $a_i^\top x - b_i$ is zero. 
+Theorem \ref{p1c2:thm:complemetarity_slackness} exposes an important feature related to optimal solutions. Notice that $a_i^\top x - b_i$ represents the slack value of constraint $i \in I$. Thus, under the assumption of nondegeneracy, $p_i(a_i^\top x - b_i) = 0, \forall i \in I$, implies that for each constraint $i \in I$, either the dual variable $p_i$ associated with the constraint is zero, or the associated slack value $a_i^\top x - b_i$ is zero. 
 
-For nondegenerate basic feasible solutions (BFS) (i.e., $x_j > 0$, $\forall j \in I_B$, where $I_B$ is the set of basic variable indices), complementary slackness determines a \emph{unique} dual solution. That is
+For nondegenerate basic feasible solutions (BFS) (i.e., $x_j > 0$, $\forall j \in I_B$, where $I_B$ is the set of basic variable indices), complementary slackness determines a \emph{unique} dual solution. That is,
 %
 \begin{equation*}
 	(c_j - p^\top A_j)x_j = 0, \text{ which yields } c_j = p^\top A_j, \, \forall j \in I_B,
 \end{equation*}
 %
-which has a unique solution $p^\top = c_B^\top B^{-1}$, as the columns $A_j$ are assumed to be linearly independent. In the presence of degeneracy, this is not the case anymore, typically implying that a degenerate optimal BFS will have multiple associated feasible dual variables.
+which has a unique solution $p^\top = c_B^\top B^{-1}$, as the columns $A_j$ are assumed to be linearly independent. In the presence of degeneracy, this is no longer the case, which typically implies that a degenerate optimal BFS will have multiple associated feasible dual variables.
 
 
 \subsection{Dual feasibility and optimality}
@@ -450,7 +450,7 @@ where $I^0 = \braces{i \in I, a_i^\top x = b _i}$ are the active constraints. Fr
 	\sum_{i \in I^0} p_ia_i = c, \ p_i \geq 0,
 \end{equation*}
 %
-is equivalent to requiring $c$ to be expressed as a nonnegative linear combination (also known as a conic combination) of the active constraints. This has a nice geometrical interpretation: dual feasibility can be interpreted as having the vector $c$ inside the ``cone'' formed by the normal vectors of the active constraints, which in turn is a necessary condition for the existence of an equilibrium, as described in Figure \ref{p1c5:fig:duality_geometry}. Figure \ref{p1c5:fig:dual_feasibility} illustrates this fact.
+is equivalent to requiring $c$ to be expressed as a nonnegative linear combination (also known as a conic combination) of the active constraints. This has a nice geometrical interpretation: dual feasibility means that the vector $c$ lies inside the ``cone'' formed by the normal vectors of the active constraints, which in turn is a necessary condition for the existence of an equilibrium, as described in Figure \ref{p1c5:fig:duality_geometry}. Figure \ref{p1c5:fig:dual_feasibility} illustrates this fact.
 
 \begin{figure}
 	\begin{tikzpicture}
@@ -484,7 +484,7 @@ is equivalent to requiring $c$ to be expressed as a nonnegative linear combinati
 	\caption{$A$ is both primal and dual infeasible; $B$ is primal feasible and dual infeasible; $C$ is primal and dual feasible; $D$ is degenerate.} \label{p1c5:fig:dual_feasibility}
 \end{figure}
 
-Notice how in Figure \ref{p1c5:fig:dual_feasibility} neither points A or B are dual feasible, while C represents a dual feasible point, being thus the optimal for the problem depicted. One interesting point to notice is D. Although not feasible, it allows us to see an important effect that degeneracy may cause. Assume for a moment that D is feasible. Then, dual feasibility becomes dependent on the basis representing the vertex. That is,  while the bases $I_B = \braces{1,5}$ and $I_B = \braces{1,6}$ are dual feasible, the basis $I_B = \braces{5,6}$ is not. As we will see, just as it is the case with the simplex method, the dual simplex method, which we will discuss in the next section, might be subject to stalling and cycling from the presence of primal degeneracy, which in turn may also leads to multiple dual feasible (primal optimal) solutions.
+Notice how in Figure \ref{p1c5:fig:dual_feasibility} neither point A nor point B is dual feasible, while C represents a dual feasible point, and is thus the optimum of the problem depicted. Point D is also interesting. Although not feasible, it allows us to see an important effect that degeneracy may cause. Assume for a moment that D is feasible. Then, dual feasibility becomes dependent on the basis representing the vertex. That is,  while the bases $I_B = \braces{1,5}$ and $I_B = \braces{1,6}$ are dual feasible, the basis $I_B = \braces{5,6}$ is not. As we will see, just as is the case with the primal simplex method, the dual simplex method, which we will discuss in the next section, might be subject to stalling and cycling due to degeneracy, while primal degeneracy may also lead to multiple dual feasible (primal optimal) solutions.
  
 
 \section{The dual simplex method}
@@ -492,15 +492,15 @@ Notice how in Figure \ref{p1c5:fig:dual_feasibility} neither points A or B are d
 
 In general, solution methods in mathematical programming can be either \emph{primal methods}, in which primal feasibility of an initial solution is maintained while seeking for dual feasibility (i.e., primal optimality); or \emph{dual methods}, where dual feasibility is maintained while seeking for primal feasibility (i.e., dual optimality).
 
-As we have seen in Chapter \ref{chapter_4}, the original (or primal) simplex method iterated from an initial basic feasible solution (BFS) until the optimality condition 
+As we have seen in Chapter \ref{chapter_4}, the original (or primal) simplex method iterates from an initial basic feasible solution (BFS) until the optimality condition 
 %
 \begin{equation*}
 	\overline{c} = c^\top - c_BB^{-1}A \geq 0
 \end{equation*}
 %
-was observed. Notice that this is precisely the dual feasibility condition $p^\top A \leq c^\top$. 
+is observed. Notice that this is precisely the dual feasibility condition $p^\top A \leq c^\top$. 
 
-Being a dual method, the dual version of the simplex method, or the \emph{dual simplex method}, considers conditions in reverse order. That is, it starts from an initial dual feasible solution and iterates in a manner that the primal feasibility condition $B^{-1}b \geq 0$ is \emph{sought} for, while $\overline{c} \geq 0$, or equivalently, $p^\top A \leq c$, is maintained.
+Being a dual method, the dual version of the simplex method, or the \emph{dual simplex method}, considers conditions in reverse order. That is, it starts from an initial dual feasible solution and iterates in such a way that the primal feasibility condition $B^{-1}b \geq 0$ is \emph{sought} for, while $\overline{c} \geq 0$, or equivalently, $p^\top A \leq c$, is maintained.
 
 To achieve that, one must revise the pivoting of the primal simplex method such that the variable to leave the basis is some $i \in I_B$, with $x_{B(i)} < 0$, while the variable chosen to enter the basis is some $j \in I_N$, such that $\overline{c} \geq 0$ is maintained.
 
@@ -512,13 +512,13 @@ To achieve that, one must revise the pivoting of the primal simplex method such 
  	j' = {\arg\min}_{j \in I_N : v_j < 0} \frac{\overline{c}_j}{|v_j|}.	
  \end{equation*}
  %
- Pivoting is performed by employing elemental row operations to replace $A_{B(i)}$ with $A_j$ in the basis. This implies that $\overline{c}_j \geq 0$ is maintained, since
+ Pivoting is performed by employing elementary row operations to replace $A_{B(i)}$ with $A_j$ in the basis. This implies that $\overline{c}_j \geq 0$ is maintained, since
  %
  \begin{equation*}
 	\frac{\overline{c}_j}{|v_j|} \geq \frac{\overline{c}_{j'}}{|v_{j'}|} \Rightarrow \overline{c}_j -|v_j|\frac{\overline{c}_{j'}}{|v_{j'}|} \geq 0 \Rightarrow \overline{c}_j + v_j\frac{\overline{c}_{j'}}{|v_{j'}|} \geq 0, \, \forall j \in J.
  \end{equation*}
 %
-Notice that it also justifies why we must only consider for entering the basis those variables for which $v_j < 0$. Analogously to the case in the primal simplex method, if we observe that $v_j \ge 0$ for all $j \in J$ , then no limiting condition is imposed in terms the increase in the nonbasic variable (i.e., an unbounded dual, which, according to Corollary \ref{p1c5:cor:weak_duality} (2), implies the original problem is infeasible).
+Notice that this also justifies why we must only consider for entering the basis those variables for which $v_j < 0$. Analogously to the case in the primal simplex method, if we observe that $v_j \ge 0$ for all $j \in J$ , then no limiting condition is imposed on the increase of the nonbasic variable (i.e., an unbounded dual, which, according to Corollary \ref{p1c5:cor:weak_duality} (2), implies that the original problem is infeasible).
 
 Assuming that the dual is not unbounded, the termination of the dual simplex method is observed when $B^{-1}b \geq 0$ is achieved, and primal-dual optimal solutions have been found, with $x = (x_B,x_N) = (B^{-1}b, 0)$ (i.e., the primal solution) and $p = (p_B, p_N) = (0, c_B^\top B^{-1})$ (dual). Algorithm \ref{p1c5:alg:dual_simplex} presents a pseudocode for the dual simplex method.
 
@@ -527,7 +527,7 @@ Assuming that the dual is not unbounded, the termination of the dual simplex met
 	\begin{algorithmic}[1] %line numbering frequency. 
 		\State {\bf initialise.} Initial basis $B$ and associated basic solution $x$.
 		\While {$x_B = B^{-1}b < 0$ for some component $i \in I_B$} \label{alg:opt_condition} 
-			\State Choose some $l$ for which $x_{B(l)} < 0$. Make $v$ the the $l^\text{th}$ row of $B^{-1}A$. 
+			\State Choose some $l$ for which $x_{B(l)} < 0$. Make $v$ the $l^\text{th}$ row of $B^{-1}A$. 
 			\If {$v \geq 0$} \label{alg:unb_condition}
 				\State {\bf return} $z = +\infty$.		
 			\Else
@@ -539,7 +539,7 @@ Assuming that the dual is not unbounded, the termination of the dual simplex met
 	\end{algorithmic}
 \end{algorithm}
 
-To clarify some of the previous points, let us consider a numerical example. Consider the problem 
+To clarify some of the previous points, let us work through a numerical example. Consider the problem 
 %
 \begin{align*}
 	\mini &x_1 + x_2 \\
@@ -548,7 +548,7 @@ To clarify some of the previous points, let us consider a numerical example. Con
 	&x_1,x_2 \geq 0.	
 \end{align*}	
 %
-The first thing we must do is convert the greater-or-equal-than inequalities into less-or-equal-than inequalities and add the respective slack variables. This allows us to avoid the inclusion of artificial variables, which are not required anymore since we can allow for primal infeasibility. This leads to the equivalent standard form problem
+The first thing we must do is convert the greater-than-or-equal-to inequalities into less-than-or-equal-to inequalities and add the respective slack variables. This allows us to avoid the inclusion of artificial variables, which are not required anymore since we can allow for primal infeasibility. This leads to the equivalent standard form problem
 %
 \begin{align*}
 	\mini &x_1 + x_2 \\
@@ -584,7 +584,7 @@ Below is the sequence of tableaus after applying the dual simplex method to solv
 	\end{tabular}
 \end{center}
 
-Figure \ref{p1c5:fig:ex1} illustrates the progress of the algorithm both in the primal (Figure \ref{p1c5:fig:ex1_P}) and in the dual (Figure \ref{p1c5:fig:ex1_D}) variable space. Notice how in the primal space the solution remains primal infeasible until a primal feasible solution is reached, that being the optimal for the problem. Also, notice that the coordinates of the dual variables can be extracted from the zeroth row of the simplex tableau.
+Figure \ref{p1c5:fig:ex1} illustrates the progress of the algorithm both in the primal (Figure \ref{p1c5:fig:ex1_P}) and in the dual (Figure \ref{p1c5:fig:ex1_D}) variable space. Notice how in the primal space the solution remains primal infeasible until a primal feasible solution is reached, which is the optimal solution of the problem. Also, notice that the coordinates of the dual variables can be extracted from the zeroth row of the simplex tableau.
 
 \begin{figure}[h]
 	\centering
@@ -601,13 +601,13 @@ Figure \ref{p1c5:fig:ex1} illustrates the progress of the algorithm both in the 
 	\caption{The progress of the dual simplex method in the primal and dual space.}	\label{p1c5:fig:ex1}
 \end{figure}
 
-Some interesting features related to the progress of the dual simplex algorithm are worth highlighting. First, notice that the objective function is monotonically increasing in this case, since $x_{B(l)}\frac{\overline{c}_{j'}}{|v_{j'}|}$ is added to $-c_BB^{-1}b$ and $x_{B(l)} < 0$, meaning that the dual cost increases (recall the convention of having a minus sign so that the zeroth row correctly represent the objective function value, given by the negative of the value displayed in the rightmost column). This illustrates how the solution becomes gradually worse as it compromises optimality in the search for (primal) feasibility. For a nondegenerate problem, this can also be used as an argument for eventual convergence since the dual objective value can only increase and is bounded by the primal optimal value. However, in the presence of dual degeneracy, that is, $\overline{c}_{j} = 0$ for some $j \in I_N$ in the optimal solution, the algorithm can suffer from cycling. As we have seen before, that is an indication that the primal problem has multiple optima. 
+Some interesting features related to the progress of the dual simplex algorithm are worth highlighting. First, notice that the objective function is monotonically increasing in this case, since $x_{B(l)}\frac{\overline{c}_{j'}}{|v_{j'}|}$ is added to $-c_BB^{-1}b$ and $x_{B(l)} < 0$, meaning that the dual cost increases (recall the convention of having a minus sign so that the zeroth row correctly represents the objective function value, given by the negative of the value displayed in the rightmost column). This illustrates how the solution becomes gradually worse as it compromises optimality in the search for (primal) feasibility. For a nondegenerate problem, this can also be used as an argument for eventual convergence since the dual objective value can only increase and is bounded by the primal optimal value. However, in the presence of dual degeneracy, that is, $\overline{c}_{j} = 0$ for some $j \in I_N$ in the optimal solution, the algorithm can suffer from cycling. As we have seen before, that is an indication that the primal problem has multiple optima. 
 
-The dual simplex method is often the best choice of algorithm, because it typically precludes the need for a Phase I type of method as it is often trivial to find initial dual feasible solutions (the origin, for example, is typically dual feasible in minimisation problems with nonnegative coefficients; similar trivial cases are also well known).
+The dual simplex method is often the best choice of algorithm, because it typically removes the need for a Phase I type of method, as it is often trivial to find initial dual feasible solutions (the origin, for example, is typically dual feasible in minimisation problems with nonnegative coefficients; similar trivial cases are also well known).
 
-Moreover, dual simplex is the algorithm of choice for resolving a linear programming problem when after finding an optimal solution, you modify the feasible region. Turns out that this procedure is in the core of the methods used to solve integer programming problems, as well as in the Benders decomposition, both topics we will explore later on. The dual simplex method is also more successful than its primal counterpart in combinatorial optimisation problems, which are typically plagued with degeneracy. As we have seen, primal degeneracy simply means multiple dual optima, which are far less problematic under an algorithmic standpoint.
+Moreover, the dual simplex method is the algorithm of choice for re-solving a linear programming problem when, after finding an optimal solution, you modify the feasible region. It turns out that this procedure is at the core of the methods used to solve integer programming problems, as well as in the Benders decomposition, both topics we will explore later on. The dual simplex method is also more successful than its primal counterpart in combinatorial optimisation problems, which are typically plagued with degeneracy. As we have seen, primal degeneracy simply means multiple dual optima, which are far less problematic from an algorithmic standpoint.
 
-Most professional implementations of the simplex method use by default the dual simplex version. This has several computational reasons, in particular related to more effective Phase I and pricing methods for the dual counterpart.
+Most professional implementations of the simplex method use the dual simplex version by default. There are several computational reasons for this, in particular related to the more effective Phase I and pricing methods for the dual counterpart.
 
 \vfill
 \pagebreak
